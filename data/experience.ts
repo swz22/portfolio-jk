@@ -8,8 +8,8 @@ export const experiences: Experience[] = [
     role: 'Data Analyst II',
     type: 'full-time',
     duration: {
-      start: new Date(2024, 7, 1), // August = month 7 (0-indexed)
-      end: new Date(2025, 10, 30), // November = month 10 (0-indexed)
+      start: new Date(2024, 7, 1), // August 2024
+      end: new Date(2025, 10, 30), // November 2025
     },
     location: 'Plano, TX',
     description: [
@@ -23,22 +23,24 @@ export const experiences: Experience[] = [
     achievements: [
       {
         icon: '📊',
-        title: 'Data Pipeline Automation',
+        title: 'Data Pipeline Architecture',
         description:
-          'Built scalable pipelines integrating GCIC, NERP, and SAP systems',
-        impact: 'Enabled near-real-time reporting and decision-making',
+          'Built scalable data pipelines integrating enterprise systems for operational and financial reporting',
+        impact: 'Enabled near-real-time insights at scale',
       },
       {
         icon: '🔧',
         title: 'Data Standardization',
-        description: 'Implemented standardized models improving consistency',
+        description:
+          'Designed and implemented standardized data models and reporting logic',
         impact: '30% reduction in data discrepancies across teams',
       },
       {
         icon: '⚡',
-        title: 'System Modernization',
-        description: 'Replaced manual processes with automated solutions',
-        impact: 'Reduced errors and improved operational efficiency',
+        title: 'Process Automation',
+        description:
+          'Replaced manual, error-prone processes with automated, system-driven solutions',
+        impact: 'Improved data consistency and operational efficiency',
       },
     ],
     technologies: [
@@ -59,14 +61,14 @@ export const experiences: Experience[] = [
     role: 'Project Manager',
     type: 'full-time',
     duration: {
-      start: new Date(2024, 0, 1), // January = month 0 (0-indexed)
-      end: new Date(2024, 7, 31), // August = month 7 (0-indexed)
+      start: new Date(2024, 0, 1), // January 2024
+      end: new Date(2024, 7, 31), // August 2024
     },
     location: 'Plano, TX',
     description: [
       "Directed cross-functional initiatives with engineering, service, and partner teams to improve Samsung's device repair ecosystem, reducing downtime by 20% and improving service center efficiency",
       'Oversaw improvements to software systems integral to device repair operations (GCIC/GSPN), minimizing critical errors and enhancing customer service metrics',
-      'Defined success metrics and launched a KPI dashboard tracking turnaround time, defect rates, and customer satisfaction, adopted by 50+ service centers nationwide',
+      'Defined success metrics and launched a KPI dashboard—tracking turnaround time, defect rates, and customer satisfaction—adopted by 50+ service centers nationwide',
       'Developed scalable digital repair solutions for Samsung.com, increasing self-service adoption by 15%',
     ],
     achievements: [
@@ -108,43 +110,43 @@ export const experiences: Experience[] = [
     role: 'Lead Software Engineer',
     type: 'full-time',
     duration: {
-      start: new Date(2022, 10, 1), // November = month 10 (0-indexed)
-      end: new Date(2023, 11, 31), // December = month 11 (0-indexed)
+      start: new Date(2022, 10, 1), // November 2022
+      end: new Date(2023, 11, 31), // December 2023
     },
     location: 'Carrollton, TX',
     description: [
-      "Designed, built, and maintained the company's public-facing website using modern technologies, improving performance, accessibility, and user experience",
-      'Led frontend architecture decisions and implemented UI improvements that increased site traffic by 25% through better SEO and page performance',
-      'Owned full lifecycle of web features from requirements and design through deployment and ongoing maintenance',
+      "Designed, built, and maintained the company's public-facing website using modern web technologies, improving performance, accessibility, and user experience",
+      'Led frontend architecture decisions and implemented UI improvements that increased site traffic by 25% through improved SEO and page performance',
+      'Built internal web-based tools and dashboards to surface POS data, identify discrepancies, and support operational decision-making, replacing manual spreadsheet-based processes',
       'Automated and optimized POS and internal workflows through custom scripts and system integrations, reducing transaction errors by 30% and saving 20+ labor hours per week',
       'Managed infrastructure, security, and system reliability while remaining hands-on with application-level development and technical troubleshooting',
     ],
     achievements: [
       {
-        icon: '⚡',
-        title: 'Website Development & Optimization',
+        icon: '🌐',
+        title: 'Website Traffic Growth',
+        description: 'Led frontend architecture and SEO improvements',
+        impact: '25% increase in site traffic',
+      },
+      {
+        icon: '🛠️',
+        title: 'Internal Tools Development',
         description:
-          'Built and optimized public-facing website with modern web technologies',
-        impact:
-          '25% increase in site traffic through improved performance and SEO',
+          'Built web-based tools and dashboards for POS data analysis',
+        impact: 'Replaced manual spreadsheet-based processes',
       },
       {
-        icon: '🔧',
+        icon: '⚡',
         title: 'Workflow Automation',
-        description: 'Automated POS and internal workflows with custom scripts',
+        description:
+          'Automated POS and internal workflows through custom scripts',
         impact: '30% reduction in errors, 20+ hours saved weekly',
-      },
-      {
-        icon: '🛡️',
-        title: 'System Reliability',
-        description: 'Managed infrastructure, security, and system reliability',
-        impact: 'Maintained high uptime while improving operational efficiency',
       },
     ],
     technologies: [
-      { name: 'JavaScript', icon: '🟨', color: '#F7DF1E', proficiency: 92 },
+      { name: 'JavaScript', icon: '🟨', color: '#F7DF1E', proficiency: 95 },
       { name: 'HTML/CSS', icon: '🎨', color: '#E34C26', proficiency: 95 },
-      { name: 'Node.js', icon: '🟢', color: '#339933', proficiency: 85 },
+      { name: 'Node.js', icon: '🟢', color: '#339933', proficiency: 88 },
     ],
     projects: [],
   },
@@ -155,8 +157,8 @@ export const experiences: Experience[] = [
     role: 'Full Stack Developer',
     type: 'full-time',
     duration: {
-      start: new Date(2019, 0, 1), // January = month 0 (0-indexed)
-      end: new Date(2022, 10, 30), // November = month 10 (0-indexed)
+      start: new Date(2019, 0, 1), // January 2019
+      end: new Date(2022, 10, 30), // November 2022
     },
     location: 'Remote',
     description: [
@@ -170,23 +172,23 @@ export const experiences: Experience[] = [
     achievements: [
       {
         icon: '🚀',
+        title: 'Full-Stack Application Development',
+        description:
+          'Built and deployed scalable web applications for enterprise and public-sector clients',
+        impact: 'Delivered maintainable solutions across multiple industries',
+      },
+      {
+        icon: '⚡',
         title: 'Performance Optimization',
         description:
           'Refactored code and optimized queries across multiple applications',
         impact: 'Achieved 20-40% performance improvements',
       },
       {
-        icon: '💼',
-        title: 'Enterprise Solutions',
-        description:
-          'Delivered production-ready applications for enterprise clients',
-        impact: 'Built scalable systems supporting complex business workflows',
-      },
-      {
         icon: '👥',
         title: 'Team Leadership',
         description: 'Mentored junior developers and improved team processes',
-        impact: 'Enhanced team velocity and code quality',
+        impact: 'Increased team velocity and code consistency',
       },
     ],
     technologies: [
