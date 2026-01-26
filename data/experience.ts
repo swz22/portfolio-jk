@@ -9,7 +9,7 @@ export const experiences: Experience[] = [
     type: 'full-time',
     duration: {
       start: new Date('2024-08-01'),
-      end: new Date('2025-11-01'),
+      end: new Date('2025-11-30'),
     },
     location: 'Plano, TX',
     description: [
@@ -60,7 +60,7 @@ export const experiences: Experience[] = [
     type: 'full-time',
     duration: {
       start: new Date('2024-01-01'),
-      end: new Date('2024-08-01'),
+      end: new Date('2024-08-31'),
     },
     location: 'Plano, TX',
     description: [
@@ -109,7 +109,7 @@ export const experiences: Experience[] = [
     type: 'full-time',
     duration: {
       start: new Date('2022-11-01'),
-      end: new Date('2023-12-01'),
+      end: new Date('2023-12-31'),
     },
     location: 'Carrollton, TX',
     description: [
@@ -156,7 +156,7 @@ export const experiences: Experience[] = [
     type: 'full-time',
     duration: {
       start: new Date('2019-01-01'),
-      end: new Date('2022-11-01'),
+      end: new Date('2022-11-30'),
     },
     location: 'Remote',
     description: [
