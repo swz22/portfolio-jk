@@ -8,8 +8,8 @@ export const experiences: Experience[] = [
     role: 'Data Analyst II',
     type: 'full-time',
     duration: {
-      start: new Date('2024-08-01'),
-      end: new Date('2025-11-30'),
+      start: new Date(2024, 7, 1), // August = month 7 (0-indexed)
+      end: new Date(2025, 10, 30), // November = month 10 (0-indexed)
     },
     location: 'Plano, TX',
     description: [
@@ -59,8 +59,8 @@ export const experiences: Experience[] = [
     role: 'Project Manager',
     type: 'full-time',
     duration: {
-      start: new Date('2024-01-01'),
-      end: new Date('2024-08-31'),
+      start: new Date(2024, 0, 1), // January = month 0 (0-indexed)
+      end: new Date(2024, 7, 31), // August = month 7 (0-indexed)
     },
     location: 'Plano, TX',
     description: [
@@ -108,8 +108,8 @@ export const experiences: Experience[] = [
     role: 'Lead Software Engineer',
     type: 'full-time',
     duration: {
-      start: new Date('2022-11-01'),
-      end: new Date('2023-12-31'),
+      start: new Date(2022, 10, 1), // November = month 10 (0-indexed)
+      end: new Date(2023, 11, 31), // December = month 11 (0-indexed)
     },
     location: 'Carrollton, TX',
     description: [
@@ -155,8 +155,8 @@ export const experiences: Experience[] = [
     role: 'Full Stack Developer',
     type: 'full-time',
     duration: {
-      start: new Date('2019-01-01'),
-      end: new Date('2022-11-30'),
+      start: new Date(2019, 0, 1), // January = month 0 (0-indexed)
+      end: new Date(2022, 10, 30), // November = month 10 (0-indexed)
     },
     location: 'Remote',
     description: [
