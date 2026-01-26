@@ -113,7 +113,7 @@ export const experiences: Experience[] = [
     },
     location: 'Carrollton, TX',
     description: [
-      "Designed, built, and maintained the company's public-facing website using modern HTML, CSS, and JavaScript, improving performance, accessibility, and user experience",
+      "Designed, built, and maintained the company's public-facing website using modern technologies, improving performance, accessibility, and user experience",
       'Led frontend architecture decisions and implemented UI improvements that increased site traffic by 25% through better SEO and page performance',
       'Owned full lifecycle of web features from requirements and design through deployment and ongoing maintenance',
       'Automated and optimized POS and internal workflows through custom scripts and system integrations, reducing transaction errors by 30% and saving 20+ labor hours per week',
