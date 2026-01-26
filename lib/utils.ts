@@ -19,7 +19,8 @@ export function calculateDuration(start: Date, end: Date | 'present'): string {
 
   const months =
     (endDate.getFullYear() - startDate.getFullYear()) * 12 +
-    (endDate.getMonth() - startDate.getMonth());
+    (endDate.getMonth() - startDate.getMonth()) +
+    1;
 
   const years = Math.floor(months / 12);
   const remainingMonths = months % 12;
