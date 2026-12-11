@@ -185,10 +185,10 @@ Currently engineering software solutions at DFW Airport.`;
 
 ⚙️ DevOps:
 • Git (92%)         • Docker (78%)      • AWS (75%)
-• Vercel (85%)      • Heroku (75%)
+• Vercel (85%)      • Azure (75%)
 
-📊 Other:
-• Power BI (82%)    • Tableau (78%)
+🤖 AI:
+• Claude Code (95%) • Cursor (88%)      • Codex (85%)
 
 Type 'analytics' for my data analysis experience from Samsung.`;
         break;

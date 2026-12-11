@@ -5,6 +5,16 @@ import { TechItem } from '@/types';
 import { useRef } from 'react';
 import { useIntersectionObserver } from '@/hooks/use-intersection-observer';
 import { usePerformance } from '@/contexts/performance-context';
+import { AzureIcon, OpenAIIcon } from '@/components/ui/icons';
+
+const SVG_ICON_SIZE = 'h-[1.125rem] w-[1.125rem]';
+
+// Most skills use an emoji; a few use a real logo, named in data/skills.ts.
+function SkillIcon({ icon }: { icon: string }) {
+  if (icon === 'azure') return <AzureIcon className={`${SVG_ICON_SIZE} text-[#0078D4]`} />;
+  if (icon === 'openai') return <OpenAIIcon className={`${SVG_ICON_SIZE} text-white`} />;
+  return <>{icon}</>;
+}
 
 interface SkillProgressProps {
   skill: TechItem;
@@ -27,7 +37,9 @@ export function SkillProgress({ skill, index }: SkillProgressProps) {
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="text-lg">{skill.icon}</span>
+          <span className="text-lg">
+            <SkillIcon icon={skill.icon} />
+          </span>
           <span className="text-sm font-medium">{skill.name}</span>
         </div>
         <span className="text-xs text-muted-foreground">
