@@ -72,7 +72,7 @@ export function Hero() {
               </div>
               <div className="hidden h-12 w-px bg-border sm:block" />
               <div className="text-center sm:text-left">
-                <p className="text-3xl font-bold text-primary">DFW Airport</p>
+                <p className="text-3xl font-bold text-primary xl:whitespace-nowrap">DFW Airport</p>
                 <p className="text-sm text-muted-foreground">
                   Current Company
                 </p>
