@@ -58,7 +58,7 @@ export function Hero() {
 
             <div className="mt-12 grid grid-cols-2 gap-6 sm:flex sm:items-center">
               <div className="text-center sm:text-left">
-                <p className="text-3xl font-bold text-primary">5+</p>
+                <p className="text-3xl font-bold text-primary">7+</p>
                 <p className="text-sm text-muted-foreground">
                   Years Experience
                 </p>
@@ -75,13 +75,6 @@ export function Hero() {
                 <p className="text-3xl font-bold text-primary xl:whitespace-nowrap">DFW Airport</p>
                 <p className="text-sm text-muted-foreground">
                   Current Company
-                </p>
-              </div>
-              <div className="hidden h-12 w-px bg-border sm:block" />
-              <div className="text-center sm:text-left">
-                <p className="text-3xl font-bold text-primary">100%</p>
-                <p className="text-sm text-muted-foreground">
-                  Client Satisfaction
                 </p>
               </div>
             </div>
