@@ -365,7 +365,7 @@ Check out my projects with 'projects' command.`;
  return (
     <div className="terminal-container flex h-[450px] w-full flex-col rounded-xl border-2 border-white/20 bg-black/80 p-6 font-mono text-sm shadow-2xl">
       <div className="terminal-header mb-4 flex select-none items-center gap-2">
-        <div className="flex gap-1.5">
+        <div className="flex gap-2">
           <div className="h-3 w-3 rounded-full bg-red-500" />
           <div className="h-3 w-3 rounded-full bg-yellow-500" />
           <div className="h-3 w-3 rounded-full bg-green-500" />
