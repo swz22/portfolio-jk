@@ -156,14 +156,13 @@ ${Object.entries(TERMINAL_COMMANDS)
         break;
       case 'about':
         output = `John Kim
-Full Stack Developer
+Senior Full Stack Engineer
 
-Software engineer proficient in modern web technologies. Proven 
-ability to deliver enterprise solutions, lead cross-functional 
-initiatives, optimize application performance, and enhance user 
-experience. Currently driving data-driven insights at Samsung 
-Electronics America while maintaining strong full-stack 
-development expertise.`;
+Software engineer proficient in modern web technologies and 
+AI-powered application development. Proven ability to deliver 
+enterprise solutions, lead cross-functional initiatives, optimize 
+application performance, and enhance user experience. Currently a 
+Senior Full Stack Engineer at DFW Airport.`;
         break;
       case 'skills':
         output = `🛠️ Technical Skills:
@@ -191,7 +190,7 @@ development expertise.`;
 📊 Other:
 • Power BI (82%)    • Tableau (78%)
 
-Type 'analytics' for data analysis experience at Samsung.`;
+Type 'analytics' for my data analysis experience from Samsung.`;
         break;
       case 'projects':
         output = `Recent Projects:
@@ -252,7 +251,6 @@ Effects: ${isEffectsEnabled ? 'enabled' : 'disabled'}`;
         output = `Social Links:
 • GitHub: github.com/swz22
 • LinkedIn: linkedin.com/in/jkim022
-• Twitter/X: x.com/jkdev220
 • Email: jkdev220@gmail.com`;
         break;
       case 'analytics':
@@ -264,9 +262,8 @@ Effects: ${isEffectsEnabled ? 'enabled' : 'disabled'}`;
 • Python Data Processing
 • Automated Reporting Pipelines
 
-Currently leveraging these skills at Samsung Electronics 
-to drive data-driven insights while maintaining active 
-development on modern web applications.`;
+Applied these skills as a Data Analyst at Samsung 
+Electronics America (2024–2025).`;
         break;
       case 'easter':
         output = '🥚 Try: matrix, hack, or game';

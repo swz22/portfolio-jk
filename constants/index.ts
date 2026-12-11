@@ -2,10 +2,10 @@ import type { NavItem, SocialLink } from '@/types';
 
 export const SITE_CONFIG = {
   name: 'John Kim',
-  title: 'Full Stack Developer',
+  title: 'Senior Full Stack Engineer',
   description:
-    'Software engineer proficient in modern web technologies. Proven ability to deliver enterprise solutions, lead cross-functional initiatives, optimize application performance, and enhance user experience. Currently driving data-driven insights at Samsung Electronics America.',
-  url: 'https://johnkim.dev',
+    'Software engineer proficient in modern web technologies and AI-powered application development. Proven ability to deliver enterprise solutions, lead cross-functional initiatives, optimize application performance, and enhance user experience. Currently a Senior Full Stack Engineer at DFW Airport.',
+  url: 'https://johnmkim.vercel.app',
   email: 'jkdev220@gmail.com',
   location: 'Allen, Texas',
 } as const;
@@ -30,12 +30,6 @@ export const SOCIAL_LINKS: SocialLink[] = [
     url: 'https://www.linkedin.com/in/jkim022/',
     icon: 'linkedin',
     color: '#0A66C2',
-  },
-  {
-    platform: 'Twitter',
-    url: 'https://x.com/jkdev220',
-    icon: 'twitter',
-    color: '#1DA1F2',
   },
   {
     platform: 'Email',
@@ -104,7 +98,7 @@ export const TERMINAL_COMMANDS = {
   'effects on/off': 'Toggle visual effects',
   socials: 'View social links',
   easter: 'Try to find easter eggs',
-  analytics: 'View data analytics experience at Samsung',
+  analytics: 'View my data analytics experience from Samsung',
 } as const;
 
 export const PROJECT_CATEGORIES = [

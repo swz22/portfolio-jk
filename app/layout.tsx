@@ -9,22 +9,22 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://johnkim.dev'),
+  metadataBase: new URL('https://johnmkim.vercel.app'),
   title: {
-    default: 'John Kim | Full Stack Developer',
+    default: 'John Kim | Senior Full Stack Engineer',
     template: '%s | John Kim',
   },
   description:
-    'Software engineer proficient in modern web technologies. Proven ability to deliver enterprise solutions, lead cross-functional initiatives, optimize application performance, and enhance user experience.',
+    'Software engineer proficient in modern web technologies and AI-powered application development. Proven ability to deliver enterprise solutions, lead cross-functional initiatives, optimize application performance, and enhance user experience. Currently a Senior Full Stack Engineer at DFW Airport.',
   keywords: [
-    'Full Stack Developer',
+    'Senior Full Stack Engineer',
     'React',
     'Next.js',
     'Node.js',
     'TypeScript',
     'JavaScript',
     'Python',
-    'Samsung',
+    'DFW Airport',
     'Web Developer',
     'Allen',
     'Portfolio',
@@ -34,26 +34,25 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://johnkim.dev',
+    url: 'https://johnmkim.vercel.app',
     siteName: 'John Kim Portfolio',
-    title: 'John Kim | Full Stack Developer',
+    title: 'John Kim | Senior Full Stack Engineer',
     description:
-      'Software engineer proficient in modern web technologies. Proven ability to deliver enterprise solutions, lead cross-functional initiatives, optimize application performance, and enhance user experience.',
+      'Software engineer proficient in modern web technologies and AI-powered application development. Proven ability to deliver enterprise solutions, lead cross-functional initiatives, optimize application performance, and enhance user experience. Currently a Senior Full Stack Engineer at DFW Airport.',
     images: [
       {
         url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'John Kim - Full Stack Developer',
+        alt: 'John Kim - Senior Full Stack Engineer',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'John Kim | Full Stack Developer',
+    title: 'John Kim | Senior Full Stack Engineer',
     description:
-      'Software engineer proficient in modern web technologies. Proven ability to deliver enterprise solutions, lead cross-functional initiatives, optimize application performance, and enhance user experience.',
-    creator: '@johnkim',
+      'Software engineer proficient in modern web technologies and AI-powered application development. Proven ability to deliver enterprise solutions, lead cross-functional initiatives, optimize application performance, and enhance user experience. Currently a Senior Full Stack Engineer at DFW Airport.',
     images: ['/og-image.jpg'],
   },
   robots: {

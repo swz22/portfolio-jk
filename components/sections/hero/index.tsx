@@ -33,17 +33,18 @@ export function Hero() {
 
             <p className="mb-8 text-xl text-muted-foreground md:text-2xl">
               <TypingAnimation 
-                text="Full Stack Developer & Data Analyst"
+                text="Senior Full Stack Engineer"
                 speed={80}
                 delay={1000}
               />
             </p>
 
             <p className="mb-8 max-w-lg text-lg text-muted-foreground">
-              Software engineer proficient in modern web technologies. Proven
-              ability to deliver enterprise solutions, lead cross-functional
-              initiatives, optimize application performance, and enhance user
-              experience. Currently driving data-driven insights at Samsung.
+              Software engineer proficient in modern web technologies and
+              AI-powered application development. Proven ability to deliver
+              enterprise solutions, lead cross-functional initiatives, optimize
+              application performance, and enhance user experience. Currently a
+              Senior Full Stack Engineer at DFW Airport.
             </p>
 
             <div className="flex flex-wrap gap-4">
@@ -71,7 +72,7 @@ export function Hero() {
               </div>
               <div className="hidden h-12 w-px bg-border sm:block" />
               <div className="text-center sm:text-left">
-                <p className="text-3xl font-bold text-primary">Samsung</p>
+                <p className="text-3xl font-bold text-primary">DFW Airport</p>
                 <p className="text-sm text-muted-foreground">
                   Current Company
                 </p>
