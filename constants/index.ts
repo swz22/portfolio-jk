@@ -2,9 +2,9 @@ import type { NavItem, SocialLink } from '@/types';
 
 export const SITE_CONFIG = {
   name: 'John Kim',
-  title: 'Senior Full Stack Engineer',
+  title: 'Senior Full-Stack Engineer',
   description:
-    'Software engineer proficient in modern web technologies and AI-powered application development. Proven ability to deliver enterprise solutions, lead cross-functional initiatives, optimize application performance, and enhance user experience. Currently a Senior Full Stack Engineer at DFW Airport.',
+    'Software engineer proficient in modern web technologies and AI-powered application development. Proven ability to deliver enterprise solutions, lead cross-functional initiatives, optimize application performance, and enhance user experience. Currently engineering software solutions at DFW Airport.',
   url: 'https://johnmkim.vercel.app',
   email: 'jkdev220@gmail.com',
   location: 'Allen, Texas',

@@ -154,7 +154,7 @@ export const experiences: Experience[] = [
     id: 'bitwise-industries',
     company: 'Bitwise Industries',
     logo: '/companies/bitwise-logo.png',
-    role: 'Full Stack Developer',
+    role: 'Full-Stack Developer',
     type: 'full-time',
     duration: {
       start: new Date(2019, 0, 1), // January 2019

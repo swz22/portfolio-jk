@@ -67,7 +67,7 @@ export function BentoGrid() {
                 🚀
               </div>
               <div>
-                <p className="text-sm font-medium">Full Stack</p>
+                <p className="text-sm font-medium">Full-Stack</p>
                 <p className="text-xs text-muted-foreground">
                   End-to-end development
                 </p>

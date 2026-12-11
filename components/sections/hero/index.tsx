@@ -33,7 +33,7 @@ export function Hero() {
 
             <p className="mb-8 text-xl text-muted-foreground md:text-2xl">
               <TypingAnimation 
-                text="Senior Full Stack Engineer"
+                text="Senior Full-Stack Engineer"
                 speed={80}
                 delay={1000}
               />
@@ -43,8 +43,8 @@ export function Hero() {
               Software engineer proficient in modern web technologies and
               AI-powered application development. Proven ability to deliver
               enterprise solutions, lead cross-functional initiatives, optimize
-              application performance, and enhance user experience. Currently a
-              Senior Full Stack Engineer at DFW Airport.
+              application performance, and enhance user experience. Currently
+              engineering software solutions at DFW Airport.
             </p>
 
             <div className="flex flex-wrap gap-4">
