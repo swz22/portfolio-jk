@@ -67,9 +67,12 @@ export function LayoutWrapper({ children }: LayoutWrapperProps) {
         <Suspense fallback={null}>
           <ScrollProgress />
         </Suspense>
-        <Suspense fallback={null}>
-          <PerformanceMonitor />
-        </Suspense>
+        {/* FPS badge + debug panel: developer tool, hidden from visitors */}
+        {process.env.NODE_ENV === 'development' && (
+          <Suspense fallback={null}>
+            <PerformanceMonitor />
+          </Suspense>
+        )}
         <Suspense fallback={null}>
           <Breadcrumb />
         </Suspense>

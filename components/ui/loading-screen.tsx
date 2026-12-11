@@ -9,7 +9,7 @@ export function LoadingScreen() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 1500); // Reduced from 2000 to 1500
+    }, 700); // long enough for the logo + "Loading" text to appear
 
     return () => clearTimeout(timer);
   }, []);
@@ -21,7 +21,7 @@ export function LoadingScreen() {
           className="fixed inset-0 z-[100] flex items-center justify-center bg-background"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.3 }}
         >
           <div className="relative">
             <motion.div
