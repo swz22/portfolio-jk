@@ -193,13 +193,21 @@ Currently engineering software solutions at DFW Airport.`;
 Type 'analytics' for my data analysis experience from Samsung.`;
         break;
       case 'projects':
-        output = `Recent Projects:
-1. 3D Portfolio Website - Interactive portfolio with Three.js
-2. E-commerce Platform - Full-stack Next.js application
-3. Data Visualization - D3.js and WebGL dashboards
-4. Mobile App - React Native cross-platform app
+        output = `Featured Projects:
 
-Type 'projects [number]' for more details.`;
+1. Crescendo - Music streaming app with Spotify integration
+   React 18 · Redux Toolkit · Express · Spotify API
+   crescendo-music.netlify.app
+
+2. Insight Buddy - AI-powered meeting intelligence platform
+   Next.js · TypeScript · Supabase · OpenAI · AssemblyAI
+   insight-buddy-two.vercel.app
+
+3. Chat Buddy AI - Real-time conversational AI interface
+   React · Node.js · PostgreSQL · WebSockets · OpenAI
+   chat-buddy-ai-production.up.railway.app
+
+Scroll to the Projects section for screenshots and details.`;
         break;
       case 'contact':
         output = `Get in Touch:
