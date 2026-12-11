@@ -26,11 +26,11 @@ export function calculateDuration(start: Date, end: Date | 'present'): string {
   const remainingMonths = months % 12;
 
   if (years > 0 && remainingMonths > 0) {
-    return `${years} yr${years > 1 ? 's' : ''} ${remainingMonths} mo${remainingMonths > 1 ? 's' : ''}`;
+    return `${years} year${years > 1 ? 's' : ''} ${remainingMonths} month${remainingMonths > 1 ? 's' : ''}`;
   } else if (years > 0) {
-    return `${years} yr${years > 1 ? 's' : ''}`;
+    return `${years} year${years > 1 ? 's' : ''}`;
   } else {
-    return `${remainingMonths} mo${remainingMonths > 1 ? 's' : ''}`;
+    return `${remainingMonths} month${remainingMonths > 1 ? 's' : ''}`;
   }
 }
 

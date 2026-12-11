@@ -12,7 +12,7 @@ export const experiences: Experience[] = [
       end: 'present',
     },
     location: 'DFW Airport, TX',
-    description: ['Full-stack development using agentic coding practices'],
+    description: [],
     achievements: [],
     technologies: [],
     projects: [],

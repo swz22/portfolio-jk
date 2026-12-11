@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { TiltCard } from '@/components/three/tilt-card';
 import { SkillIcon } from '@/components/ui/icons';
+import { BoardingPass } from './boarding-pass';
 
 interface ExperienceCardProps {
   experience: Experience;
@@ -39,23 +40,30 @@ export const ExperienceCard = memo(function ExperienceCard({
         </CardHeader>
 
         <CardContent className="space-y-6">
-          <div>
-            <h4 className="mb-3 font-semibold">Key Responsibilities</h4>
-            <ul className="space-y-2">
-              {experience.description.map((desc, index) => (
-                <motion.li
-                  key={index}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                  className="flex items-start gap-2 text-sm text-muted-foreground"
-                >
-                  <span className="mt-1 block h-1.5 w-1.5 rounded-full bg-primary text-primary" />
-                  {desc}
-                </motion.li>
-              ))}
-            </ul>
-          </div>
+          {experience.duration.end === 'present' &&
+            experience.description.length === 0 && (
+              <BoardingPass experience={experience} />
+            )}
+
+          {experience.description.length > 0 && (
+            <div>
+              <h4 className="mb-3 font-semibold">Key Responsibilities</h4>
+              <ul className="space-y-2">
+                {experience.description.map((desc, index) => (
+                  <motion.li
+                    key={index}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.1 }}
+                    className="flex items-start gap-2 text-sm text-muted-foreground"
+                  >
+                    <span className="mt-1 block h-1.5 w-1.5 rounded-full bg-primary text-primary" />
+                    {desc}
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {experience.achievements.length > 0 && (
             <div>
