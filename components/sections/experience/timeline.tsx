@@ -6,6 +6,7 @@ import { Experience } from '@/types';
 import { cn } from '@/lib/utils';
 import { formatDate, calculateDuration } from '@/lib/utils';
 import { usePerformance } from '@/contexts/performance-context';
+import { SkillIcon } from '@/components/ui/icons';
 
 interface TimelineProps {
   experiences: Experience[];
@@ -65,7 +66,7 @@ export const Timeline = memo(function Timeline({
                   )}
                 >
                   <span className="text-2xl">
-                    {exp.type === 'full-time' && '💼'}
+                    {(exp.type === 'full-time' || !exp.type) && '💼'}
                     {exp.type === 'contract' && '📋'}
                     {exp.type === 'internship' && '🎓'}
                   </span>
@@ -159,7 +160,9 @@ export const Timeline = memo(function Timeline({
                           key={tech.name}
                           className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-1 text-xs"
                         >
-                          <span>{tech.icon}</span>
+                          <span>
+                            <SkillIcon icon={tech.icon} />
+                          </span>
                           <span>{tech.name}</span>
                         </span>
                       ))}

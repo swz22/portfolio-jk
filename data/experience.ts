@@ -2,6 +2,49 @@ import { Experience } from '@/types';
 
 export const experiences: Experience[] = [
   {
+    id: 'dfw-airport',
+    company: 'DFW Airport',
+    logo: '',
+    role: 'Senior Full-Stack Engineer',
+    type: 'full-time',
+    duration: {
+      start: new Date(2026, 10, 1), // November 2026
+      end: 'present',
+    },
+    location: 'DFW Airport, TX',
+    description: ['Full-stack development using agentic coding practices'],
+    achievements: [],
+    technologies: [],
+    projects: [],
+  },
+  {
+    id: 'independent-ai-developer',
+    company: 'Independent',
+    logo: '',
+    role: 'AI Application Developer',
+    duration: {
+      start: new Date(2025, 11, 1), // December 2025
+      end: new Date(2026, 9, 31), // October 2026
+    },
+    location: 'Allen, TX',
+    description: [
+      'Shipped production AI applications end-to-end in TypeScript, React, Next.js, Node.js, and PostgreSQL: LLM integration, token-streaming interfaces, real-time collaboration, and multi-tenant data isolation with row-level security',
+      'Built in an agentic workflow with Claude Code and Cursor: scoped work in plan mode, encoded project conventions in checked-in CLAUDE.md rules, delegated implementation to task-scoped subagents, and hand-reviewed every diff before merge',
+    ],
+    achievements: [],
+    technologies: [
+      { name: 'TypeScript', icon: '📘', color: '#3178C6', proficiency: 88 },
+      { name: 'React', icon: '⚛️', color: '#61DAFB', proficiency: 90 },
+      { name: 'Next.js', icon: '▲', color: '#FFFFFF', proficiency: 88 },
+      { name: 'Node.js', icon: '🟢', color: '#339933', proficiency: 88 },
+      { name: 'PostgreSQL', icon: '🐘', color: '#4169E1', proficiency: 82 },
+      { name: 'Claude Code', icon: '✴️', color: '#D97757', proficiency: 95 },
+      { name: 'Cursor', icon: '⌨️', color: '#4169E1', proficiency: 88 },
+      { name: 'Codex', icon: 'openai', color: '#FFFFFF', proficiency: 85 },
+    ],
+    projects: [],
+  },
+  {
     id: 'samsung-data-analyst',
     company: 'Samsung Electronics America',
     logo: '/companies/samsung-logo.png',

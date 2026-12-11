@@ -6,6 +6,7 @@ import { Experience } from '@/types';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { TiltCard } from '@/components/three/tilt-card';
+import { SkillIcon } from '@/components/ui/icons';
 
 interface ExperienceCardProps {
   experience: Experience;
@@ -25,13 +26,15 @@ export const ExperienceCard = memo(function ExperienceCard({
                 {experience.company}
               </p>
             </div>
-            <Badge
-              variant={
-                experience.type === 'full-time' ? 'default' : 'secondary'
-              }
-            >
-              {experience.type.replace('-', ' ')}
-            </Badge>
+            {experience.type && (
+              <Badge
+                variant={
+                  experience.type === 'full-time' ? 'default' : 'secondary'
+                }
+              >
+                {experience.type.replace('-', ' ')}
+              </Badge>
+            )}
           </div>
         </CardHeader>
 
@@ -98,7 +101,9 @@ export const ExperienceCard = memo(function ExperienceCard({
                     transition={{ delay: 0.3 + index * 0.05 }}
                     className="flex items-center gap-2 rounded-lg bg-background/50 p-3"
                   >
-                    <span className="text-2xl">{tech.icon}</span>
+                    <span className="text-2xl">
+                      <SkillIcon icon={tech.icon} />
+                    </span>
                     <div className="flex-1">
                       <p className="text-sm font-medium">{tech.name}</p>
                       <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-secondary">

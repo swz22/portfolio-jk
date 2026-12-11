@@ -45,7 +45,7 @@ export interface Experience {
   logo: string;
   model3D?: string;
   role: string;
-  type: 'full-time' | 'contract' | 'internship';
+  type?: 'full-time' | 'contract' | 'internship';
   duration: {
     start: Date;
     end: Date | 'present';
