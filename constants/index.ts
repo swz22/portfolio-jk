@@ -32,6 +32,12 @@ export const SOCIAL_LINKS: SocialLink[] = [
     color: '#0A66C2',
   },
   {
+    platform: 'Twitter',
+    url: 'https://x.com/jkdev220',
+    icon: 'twitter',
+    color: '#1DA1F2',
+  },
+  {
     platform: 'Email',
     url: 'mailto:jkdev220@gmail.com',
     icon: 'email',

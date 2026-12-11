@@ -53,6 +53,7 @@ export const metadata: Metadata = {
     title: 'John Kim | Senior Full-Stack Engineer',
     description:
       'Software engineer proficient in modern web technologies and AI-powered application development. Proven ability to deliver enterprise solutions, lead cross-functional initiatives, optimize application performance, and enhance user experience. Currently engineering software solutions at DFW Airport.',
+    creator: '@jkdev220',
     images: ['/og-image.jpg'],
   },
   robots: {

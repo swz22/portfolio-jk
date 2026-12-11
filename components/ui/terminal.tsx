@@ -251,6 +251,7 @@ Effects: ${isEffectsEnabled ? 'enabled' : 'disabled'}`;
         output = `Social Links:
 • GitHub: github.com/swz22
 • LinkedIn: linkedin.com/in/jkim022
+• Twitter/X: x.com/jkdev220
 • Email: jkdev220@gmail.com`;
         break;
       case 'analytics':
