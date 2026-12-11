@@ -42,7 +42,9 @@ export interface SkillCategory {
 export interface Experience {
   id: string;
   company: string;
-  logo: string;
+  logo: string; // company logo ('' = none)
+  logoBg?: string; // background color behind the logo
+  monogram?: string; // shown in the timeline tile when there is no logo
   model3D?: string;
   role: string;
   type?: 'full-time' | 'contract' | 'internship';

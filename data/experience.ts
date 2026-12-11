@@ -4,7 +4,8 @@ export const experiences: Experience[] = [
   {
     id: 'dfw-airport',
     company: 'DFW Airport',
-    logo: '',
+    logo: '/companies/dfw-mark.svg',
+    logoBg: '#FFFFFF',
     role: 'Senior Full-Stack Engineer',
     type: 'full-time',
     duration: {
@@ -21,6 +22,7 @@ export const experiences: Experience[] = [
     id: 'independent-ai-developer',
     company: 'Independent',
     logo: '',
+    monogram: 'JK',
     role: 'AI Application Developer',
     duration: {
       start: new Date(2025, 11, 1), // December 2025
@@ -47,7 +49,8 @@ export const experiences: Experience[] = [
   {
     id: 'samsung-data-analyst',
     company: 'Samsung Electronics America',
-    logo: '/companies/samsung-logo.png',
+    logo: '/companies/samsung.svg',
+    logoBg: '#1428A0',
     role: 'Data Analyst II',
     type: 'full-time',
     duration: {
@@ -100,7 +103,8 @@ export const experiences: Experience[] = [
   {
     id: 'samsung-project-manager',
     company: 'Samsung Electronics America',
-    logo: '/companies/samsung-logo.png',
+    logo: '/companies/samsung.svg',
+    logoBg: '#1428A0',
     role: 'Project Manager',
     type: 'full-time',
     duration: {
@@ -149,7 +153,8 @@ export const experiences: Experience[] = [
   {
     id: 'fresh-k-market',
     company: 'Fresh K Market',
-    logo: '/companies/fresh-k-market-logo.png',
+    logo: '',
+    monogram: 'FK',
     role: 'Lead Software Engineer',
     type: 'full-time',
     duration: {
@@ -196,7 +201,8 @@ export const experiences: Experience[] = [
   {
     id: 'bitwise-industries',
     company: 'Bitwise Industries',
-    logo: '/companies/bitwise-logo.png',
+    logo: '/companies/bitwise.jpg',
+    logoBg: '#FFFFFF',
     role: 'Full-Stack Developer',
     type: 'full-time',
     duration: {

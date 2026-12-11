@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { TiltCard } from '@/components/three/tilt-card';
 import { SkillIcon } from '@/components/ui/icons';
 import { BoardingPass } from './boarding-pass';
+import { CompanyLogo } from './company-tile';
 
 interface ExperienceCardProps {
   experience: Experience;
@@ -20,6 +21,7 @@ export const ExperienceCard = memo(function ExperienceCard({
     <TiltCard max={5}>
       <Card className="h-full border-border/50 bg-card/50 backdrop-blur">
         <CardHeader>
+          <CompanyLogo experience={experience} />
           <div className="flex items-start justify-between">
             <div>
               <h3 className="text-2xl font-bold">{experience.role}</h3>
@@ -57,7 +59,7 @@ export const ExperienceCard = memo(function ExperienceCard({
                     transition={{ delay: index * 0.1 }}
                     className="flex items-start gap-2 text-sm text-muted-foreground"
                   >
-                    <span className="mt-1 block h-1.5 w-1.5 rounded-full bg-primary text-primary" />
+                    <span className="mt-1.5 block h-1.5 w-1.5 shrink-0 rounded-full bg-primary text-primary" />
                     {desc}
                   </motion.li>
                 ))}

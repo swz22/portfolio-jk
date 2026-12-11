@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import { formatDate, calculateDuration } from '@/lib/utils';
 import { usePerformance } from '@/contexts/performance-context';
 import { SkillIcon } from '@/components/ui/icons';
+import { CompanyTile } from './company-tile';
 
 interface TimelineProps {
   experiences: Experience[];
@@ -57,23 +58,20 @@ export const Timeline = memo(function Timeline({
               style={{ transform: 'translateZ(0)' }}
             >
               <div className="flex items-start gap-4">
-                <div
-                  className={cn(
-                    'relative z-10 flex h-16 w-16 items-center justify-center rounded-full transition-all',
-                    isSelected
-                      ? 'bg-primary text-primary-foreground'
-                      : 'border-2 border-border bg-background'
-                  )}
-                >
-                  <span className="text-2xl">
-                    {(exp.type === 'full-time' || !exp.type) && '💼'}
-                    {exp.type === 'contract' && '📋'}
-                    {exp.type === 'internship' && '🎓'}
-                  </span>
+                <div className="relative z-10 h-16 w-16 shrink-0">
+                  <CompanyTile
+                    experience={exp}
+                    className={cn(
+                      'h-full w-full transition-all duration-200',
+                      isSelected
+                        ? 'shadow-lg shadow-primary/30 ring-2 ring-primary'
+                        : 'opacity-80'
+                    )}
+                  />
 
                   {index === 0 && !shouldReduceMotion && (
                     <motion.div
-                      className="absolute -inset-2 rounded-full border-2 border-primary"
+                      className="absolute -inset-2 rounded-3xl border-2 border-primary"
                       animate={{
                         scale: [1, 1.2, 1],
                         opacity: [0.5, 0, 0.5],
