@@ -171,14 +171,10 @@ function Graph({ data }: { data: ContributionData }) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.4 }}
-        className="rounded-lg bg-secondary/10 p-2 sm:p-3"
+        className="rounded-lg bg-secondary/10 p-2"
       >
         {/* Month labels share the grid's columns so they sit above the right weeks. */}
-        <div
-          className="mb-1 grid gap-[2px] sm:gap-[3px]"
-          style={columnStyle}
-          aria-hidden
-        >
+        <div className="mb-1 grid gap-[2px]" style={columnStyle} aria-hidden>
           {months.map((m) => (
             <span
               key={`${m.name}-${m.column}`}
@@ -195,7 +191,7 @@ function Graph({ data }: { data: ContributionData }) {
           role="grid"
           tabIndex={0}
           aria-label={`Daily contributions for the last ${compact ? '6' : '12'} months. Use the arrow keys to move between days.`}
-          className="grid grid-rows-7 gap-[2px] rounded outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-[3px]"
+          className="grid grid-rows-7 gap-[2px] rounded outline-none focus-visible:ring-2 focus-visible:ring-ring"
           style={columnStyle}
           onPointerOver={(e) => pick(e.target)}
           // Select on touch-down (or mouse-down) so a tap shows its day immediately.

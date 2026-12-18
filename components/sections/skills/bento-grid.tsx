@@ -133,7 +133,7 @@ export function BentoGrid() {
         className="col-span-1 sm:col-span-2 lg:col-span-2"
       >
         <Card className="flex h-full flex-col border-border/50 bg-card/50 backdrop-blur">
-          <CardContent className="flex flex-1 items-center justify-center p-6">
+          <CardContent className="flex flex-1 items-center justify-center p-4 sm:p-6">
             <GitHubGraph />
           </CardContent>
         </Card>
