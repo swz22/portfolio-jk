@@ -29,10 +29,10 @@ export const SkillCard = memo(function SkillCard({
     >
       <TiltCard max={10}>
         <Card className="h-full border-border/50 bg-card/50 backdrop-blur">
-          <CardHeader className="pb-3">
+          <CardHeader className="p-5 pb-3">
             <CardTitle className="text-lg">{category.name}</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-3">
+          <CardContent className="space-y-2.5 p-5 pt-0">
             {category.skills.map((skill, skillIndex) => (
               <SkillProgress
                 key={skill.name}

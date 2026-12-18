@@ -26,7 +26,7 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: 'Node.js', icon: '🟢', color: '#339933', proficiency: 88 },
       { name: 'Express.js', icon: '⚡', color: '#FFFFFF', proficiency: 85 },
-      { name: 'Django', icon: '🐍', color: '#092E20', proficiency: 80 },
+      { name: 'Django', icon: '🐍', color: '#44B78B', proficiency: 80 },
       { name: 'GraphQL', icon: '◈', color: '#E10098', proficiency: 78 },
       { name: 'REST APIs', icon: '🌐', color: '#FF6C37', proficiency: 90 },
     ],
