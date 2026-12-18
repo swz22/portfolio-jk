@@ -51,7 +51,7 @@ export function BentoGrid() {
               </p>
             </div>
             <div className="text-center">
-              <p className="text-4xl font-bold">5+</p>
+              <p className="text-4xl font-bold">7+</p>
               <p className="text-sm text-muted-foreground">Years Experience</p>
             </div>
           </CardContent>
