@@ -99,19 +99,17 @@ function ordinal(n: number) {
   return `${n}${({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[n % 10] ?? 'th'}`;
 }
 
-/** "12 contributions on August 28th (3 Personal, 9 Work (DFW))" */
-export function describeDay(day: Day, labels: string[]) {
+/** "12 contributions on August 28th" or "No contributions on August 28th". */
+export function describeDay(day: Day) {
   const d = new Date(`${day.date}T00:00:00Z`);
   const when = `${MONTHS_LONG[d.getUTCMonth()]} ${ordinal(d.getUTCDate())}`;
   if (day.total === 0) return `No contributions on ${when}`;
-  const parts = day.counts
-    .map((n, i) => ({ n, label: labels[i] }))
-    .filter((p) => p.n > 0);
-  const split =
-    labels.length < 2
-      ? ''
-      : parts.length === 1
-        ? ` (all ${parts[0].label})`
-        : ` (${parts.map((p) => `${p.n} ${p.label}`).join(', ')})`;
-  return `${day.total.toLocaleString()} contribution${day.total === 1 ? '' : 's'} on ${when}${split}`;
+  return `${day.total.toLocaleString()} contribution${day.total === 1 ? '' : 's'} on ${when}`;
+}
+
+/** The accounts that contributed that day, in account order (zeros left out). */
+export function dayParts(day: Day) {
+  return day.counts
+    .map((count, account) => ({ count, account }))
+    .filter((p) => p.count > 0);
 }

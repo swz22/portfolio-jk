@@ -10,6 +10,7 @@ import {
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import {
+  dayParts,
   describeDay,
   levelScale,
   monthLabels,
@@ -217,7 +218,7 @@ function Graph({ data }: { data: ContributionData }) {
             <div
               key={day.date}
               data-index={i}
-              title={describeDay(day, labels)}
+              data-date={day.date}
               className={cn(
                 'aspect-square rounded-[2px]',
                 LEVEL_CLASSES[level(day.total)],
@@ -228,16 +229,38 @@ function Graph({ data }: { data: ContributionData }) {
           ))}
         </div>
 
-        <p
-          className="mt-2 min-h-[1rem] text-xs text-muted-foreground"
+        {/* Detail for the selected day: the count, then its split in the legend's style.
+            Two lines of height are always reserved so the card doesn't jump on hover. */}
+        <div
+          className="mt-2 min-h-[2.25rem] space-y-1 text-xs text-muted-foreground"
           aria-live="polite"
         >
-          {active !== null
-            ? describeDay(placed[active].day, labels)
-            : compact
-              ? 'Last 6 months shown · tap a day for details'
-              : 'Hover or tap a day for details'}
-        </p>
+          <p>
+            {active !== null
+              ? describeDay(placed[active].day)
+              : compact
+                ? 'Last 6 months shown · tap a day for details'
+                : 'Hover or tap a day for details'}
+          </p>
+          {active !== null && labels.length > 1 && (
+            <p className="flex flex-wrap gap-x-3 gap-y-1">
+              {dayParts(placed[active].day).map(({ count, account }) => (
+                <span key={account} className="flex items-center gap-1.5">
+                  <span
+                    className={cn(
+                      'h-2 w-2 rounded-sm',
+                      ACCOUNT_CLASSES[account]
+                    )}
+                  />
+                  <span className="font-medium text-foreground">
+                    {count.toLocaleString()}
+                  </span>
+                  {labels[account]}
+                </span>
+              ))}
+            </p>
+          )}
+        </div>
       </motion.div>
 
       {labels.length > 1 && (
