@@ -21,6 +21,13 @@ const CodeSnippet = dynamic(
   }
 );
 
+const spokenLanguages = [
+  { name: 'English', level: 'Native', flag: 'us', country: 'United States' },
+  { name: 'Korean', level: 'Fluent', flag: 'kr', country: 'South Korea' },
+  { name: 'Spanish', level: 'Intermediate', flag: 'mx', country: 'Mexico' },
+  { name: 'Mandarin', level: 'Beginner', flag: 'cn', country: 'China' },
+];
+
 export function BentoGrid() {
   const [activeSnippet, setActiveSnippet] = useState(0);
 
@@ -107,20 +114,31 @@ export function BentoGrid() {
       >
         <Card className="h-full border-border/50 bg-card/50 backdrop-blur">
           <CardHeader>
-            <CardTitle>Languages</CardTitle>
+            <CardTitle>Spoken Languages</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="rounded-lg bg-secondary/50 p-4 text-center">
-                <p className="mb-1 text-2xl">🇺🇸</p>
-                <p className="text-sm font-medium">English</p>
-                <p className="text-xs text-muted-foreground">Native</p>
-              </div>
-              <div className="rounded-lg bg-secondary/50 p-4 text-center">
-                <p className="mb-1 text-2xl">🇰🇷</p>
-                <p className="text-sm font-medium">Korean</p>
-                <p className="text-xs text-muted-foreground">Fluent</p>
-              </div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {spokenLanguages.map((language) => (
+                <div
+                  key={language.name}
+                  className="flex flex-col items-center rounded-lg bg-secondary/50 px-2 py-4 text-center"
+                >
+                  {/* Images, not flag emoji: Windows can't draw flag emoji and shows letters instead. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/flags/${language.flag}.svg`}
+                    alt={`${language.country} flag`}
+                    width={32}
+                    height={24}
+                    loading="lazy"
+                    className="mb-2 h-6 w-8 rounded-[3px] object-cover shadow-sm ring-1 ring-white/10"
+                  />
+                  <p className="text-sm font-medium">{language.name}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {language.level}
+                  </p>
+                </div>
+              ))}
             </div>
           </CardContent>
         </Card>
