@@ -3,19 +3,14 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { projects } from '@/data/projects';
-import { ProjectFilters } from './project-filters';
 import { ProjectGrid } from './project-grid';
 import { ProjectModal } from './project-modal';
-import { useFilter } from '@/hooks/use-filter';
 import { Project } from '@/types';
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
-  const { filter, setFilter, filteredItems } = useFilter(
-    projects,
-    (project, filter) => project.category === filter
-  );
+  const featuredProjects = projects.filter((project) => project.featured);
 
   return (
     <section id="projects" className="py-16">
@@ -27,16 +22,14 @@ export default function Projects() {
           viewport={{ once: true }}
           className="mb-8 select-none text-center"
         >
-          <h2 className="mb-3 text-3xl font-bold md:text-4xl">Projects</h2>
+          <h2 className="mb-3 text-3xl font-bold md:text-4xl">Featured Apps</h2>
           <p className="mx-auto max-w-2xl text-base text-muted-foreground">
             Explore my latest work showcasing modern web development
           </p>
         </motion.div>
 
-        <ProjectFilters activeFilter={filter} onFilterChange={setFilter} />
-
         <ProjectGrid
-          projects={filteredItems}
+          projects={featuredProjects}
           onOpenModal={setSelectedProject}
         />
 
