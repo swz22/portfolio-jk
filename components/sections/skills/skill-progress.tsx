@@ -28,7 +28,8 @@ export function SkillProgress({ skill, index }: SkillProgressProps) {
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="text-base">
+          {/* Fixed-width icon slot so every skill name starts at the same spot. */}
+          <span className="inline-flex w-5 shrink-0 justify-center text-base">
             <SkillIcon icon={skill.icon} />
           </span>
           <span className="text-[13px] font-medium">{skill.name}</span>
