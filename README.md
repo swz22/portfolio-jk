@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# John Kim — Portfolio
 
-## Getting Started
+My personal portfolio site: projects, skills, experience and a way to get in touch.
 
-First, run the development server:
+**Live site: [johnmkim.vercel.app](https://johnmkim.vercel.app)**
+
+![Portfolio home page](docs/screenshot.jpg)
+
+## Highlights
+
+- **Interactive backgrounds**: switchable themes (Neural Network in 3D WebGL, plus Starfall, Matrix Rain and Ocean Depths on 2D canvas), with an on/off toggle and reduced-motion support.
+- **Working terminal**: type commands such as `help`, `about`, `skills`, `projects` and `contact`, or play rock-paper-scissors with `game`.
+- **Featured apps**: screenshots, tech stacks and a details view for each project, with links to the live app and its code.
+- **Live GitHub contributions**: a graph that combines my personal and work GitHub accounts, refreshed daily. It shows real daily counts only, with hover and tap details and keyboard navigation. Data comes from my [contribution-merge](https://github.com/swz22/contribution-merge) project.
+- **Experience timeline**: each role shown with a boarding-pass style detail card.
+- **Contact form**: validated in the browser and sent by email.
+- **Responsive and accessible**: designed for phones, tablets and desktops, with keyboard support and screen-reader labels.
+
+## Tech stack
+
+| Area             | Tools                                                |
+| ---------------- | ---------------------------------------------------- |
+| Framework        | Next.js 14 (App Router), React 18, TypeScript        |
+| Styling          | Tailwind CSS, Radix UI                               |
+| Animation and 3D | Framer Motion, GSAP, Three.js with React Three Fiber |
+| Forms and email  | React Hook Form, Zod, Resend                         |
+| Hosting          | Vercel (deploys automatically from `main`)           |
+
+## Run it locally
+
+Requirements: Node.js 22.11 or newer and pnpm 8 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The contact form needs two environment variables in `.env.local`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable         | What it's for                                                                 |
+| ---------------- | ----------------------------------------------------------------------------- |
+| `RESEND_API_KEY` | API key for [Resend](https://resend.com), which sends the contact form emails |
+| `CONTACT_EMAIL`  | Address that receives contact form messages                                   |
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Everything else works without them. A production build (`pnpm build`) fails if `RESEND_API_KEY` isn't set, so set any placeholder value for local builds.
 
-## Learn More
+Other scripts:
 
-To learn more about Next.js, take a look at the following resources:
+| Command           | What it does                   |
+| ----------------- | ------------------------------ |
+| `pnpm build`      | Production build               |
+| `pnpm type-check` | TypeScript check               |
+| `pnpm format`     | Format all files with Prettier |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+```
+app/            Pages, layout and API routes (contact form, GitHub contributions)
+components/     Sections (hero, projects, skills, experience, contact), layout and UI pieces
+components/three/  Background themes
+data/           Projects, skills and experience content
+lib/, hooks/    Shared helpers and React hooks
+public/         Images, icons and flags
+```
 
-## Deploy on Vercel
+## Credits
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Flag images are from [flag-icons](https://github.com/lipis/flag-icons) (MIT License); see `public/flags/LICENSE`.
