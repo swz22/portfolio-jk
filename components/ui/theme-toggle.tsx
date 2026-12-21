@@ -13,7 +13,7 @@ export function ThemeToggle() {
     <motion.button
       onClick={toggleEffects}
       className={cn(
-        'group relative flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition-all',
+        'group relative flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-all',
         'bg-secondary/50 backdrop-blur-sm hover:bg-secondary/80',
         'border border-border/50 hover:border-border'
       )}
@@ -66,18 +66,23 @@ export function ThemeToggle() {
         {isEffectsEnabled ? 'Effects On' : 'Effects Off'}
       </span>
 
-      <AnimatePresence>
-        {isEffectsEnabled && currentThemeName && (
-          <motion.span
-            initial={{ opacity: 0, width: 0 }}
-            animate={{ opacity: 1, width: 'auto' }}
-            exit={{ opacity: 0, width: 0 }}
-            className="ml-1 hidden overflow-hidden text-xs text-muted-foreground sm:inline"
-          >
-            • {currentThemeName}
-          </motion.span>
-        )}
-      </AnimatePresence>
+      {/* The theme name only shows on small screens without the menu links (sm) and on wide
+          screens (xl); in between, the bar is too tight for it. The visibility classes sit on a
+          plain wrapper so the animation can't override them. */}
+      <span className="hidden sm:inline md:hidden xl:inline">
+        <AnimatePresence>
+          {isEffectsEnabled && currentThemeName && (
+            <motion.span
+              initial={{ opacity: 0, width: 0 }}
+              animate={{ opacity: 1, width: 'auto' }}
+              exit={{ opacity: 0, width: 0 }}
+              className="ml-1 inline-block overflow-hidden text-xs text-muted-foreground"
+            >
+              • {currentThemeName}
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </span>
     </motion.button>
   );
 }

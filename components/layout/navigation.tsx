@@ -119,7 +119,8 @@ export function Navigation() {
                 <Button
                   variant="default"
                   size="sm"
-                  className="hidden md:inline-flex"
+                  // Desktop only: on tablets the bar is too tight, and the Contact link goes to the same place.
+                  className="hidden whitespace-nowrap lg:inline-flex"
                 >
                   <Link
                     href="#contact"
