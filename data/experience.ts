@@ -28,7 +28,7 @@ export const experiences: Experience[] = [
       start: new Date(2025, 11, 1), // December 2025
       end: new Date(2026, 9, 31), // October 2026
     },
-    location: 'Allen, TX',
+    location: 'Dallas, TX',
     description: [
       'Shipped production AI applications end-to-end in TypeScript, React, Next.js, Node.js, and PostgreSQL: LLM integration, token-streaming interfaces, real-time collaboration, and multi-tenant data isolation with row-level security',
       'Built in an agentic workflow with Claude Code and Cursor: scoped work in plan mode, encoded project conventions in checked-in CLAUDE.md rules, delegated implementation to task-scoped subagents, and hand-reviewed every diff before merge',

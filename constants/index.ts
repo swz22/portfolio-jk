@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
     'Software engineer proficient in modern web technologies and AI-powered application development. Proven ability to deliver enterprise solutions, lead cross-functional initiatives, optimize application performance, and enhance user experience. Currently engineering software solutions at DFW Airport.',
   url: 'https://johnmkim.vercel.app',
   email: 'jkdev220@gmail.com',
-  location: 'Allen, Texas',
+  location: 'Dallas, Texas',
 } as const;
 
 export const NAV_ITEMS: NavItem[] = [

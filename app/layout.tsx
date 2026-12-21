@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     'Python',
     'DFW Airport',
     'Web Developer',
-    'Allen',
+    'Dallas',
     'Portfolio',
   ],
   authors: [{ name: 'John Kim' }],
