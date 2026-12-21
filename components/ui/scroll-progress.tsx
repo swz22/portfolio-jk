@@ -8,7 +8,7 @@ export function ScrollProgress() {
 
   return (
     <motion.div
-      className="bg-primary fixed left-0 right-0 top-0 z-[60] h-1"
+      className="fixed left-0 right-0 top-0 z-[60] h-1 bg-primary"
       style={{
         scaleX: progress / 100,
         transformOrigin: '0%',

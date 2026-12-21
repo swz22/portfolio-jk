@@ -10,11 +10,11 @@ interface TypingAnimationProps {
   className?: string;
 }
 
-export function TypingAnimation({ 
-  text, 
-  speed = 100, 
-  delay = 0, 
-  className 
+export function TypingAnimation({
+  text,
+  speed = 100,
+  delay = 0,
+  className,
 }: TypingAnimationProps) {
   const [displayText, setDisplayText] = useState('');
   const [showCursor, setShowCursor] = useState(true);
@@ -48,7 +48,7 @@ export function TypingAnimation({
     if (displayText.length === text.length) return;
 
     const cursorInterval = setInterval(() => {
-      setShowCursor(prev => !prev);
+      setShowCursor((prev) => !prev);
     }, 500);
 
     return () => clearInterval(cursorInterval);

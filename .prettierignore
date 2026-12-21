@@ -1,0 +1,6 @@
+# Generated files: never reformat
+pnpm-lock.yaml
+public/sw.js
+public/workbox-*.js
+public/fallback-*.js
+.next/

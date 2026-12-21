@@ -13,10 +13,10 @@ export function StarfallTheme() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const ctx = canvas.getContext('2d', { 
+    const ctx = canvas.getContext('2d', {
       alpha: false,
       desynchronized: true,
-      willReadFrequently: false
+      willReadFrequently: false,
     });
     if (!ctx) return;
 
@@ -27,7 +27,7 @@ export function StarfallTheme() {
       const rect = canvas.getBoundingClientRect();
       canvasWidth = rect.width;
       canvasHeight = rect.height;
-      
+
       canvas.width = canvasWidth;
       canvas.height = canvasHeight;
     };
@@ -101,7 +101,12 @@ export function StarfallTheme() {
 
     const drawBackground = () => {
       ctx.save();
-      const gradient = ctx.createLinearGradient(0, 0, canvasWidth, canvasHeight);
+      const gradient = ctx.createLinearGradient(
+        0,
+        0,
+        canvasWidth,
+        canvasHeight
+      );
       gradient.addColorStop(0, '#0f0c29');
       gradient.addColorStop(0.3, '#24243e');
       gradient.addColorStop(0.5, '#302b63');
@@ -115,7 +120,7 @@ export function StarfallTheme() {
 
     const drawAnimeNebula = () => {
       if (quality === 'low') return;
-      
+
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
 
@@ -145,7 +150,7 @@ export function StarfallTheme() {
         const baseY = canvasHeight * nebula.y;
         const offsetX = Math.sin(time * 0.000063 + i) * 15;
         const offsetY = Math.cos(time * 0.000063 + i) * 15;
-        
+
         const x = baseX + offsetX;
         const y = baseY + offsetY;
 
@@ -173,12 +178,14 @@ export function StarfallTheme() {
 
         const dx = star.x - centerX;
         const dy = star.y - centerY;
-        const rotatedX = centerX + (dx * Math.cos(angle) - dy * Math.sin(angle));
-        const rotatedY = centerY + (dx * Math.sin(angle) + dy * Math.cos(angle));
+        const rotatedX =
+          centerX + (dx * Math.cos(angle) - dy * Math.sin(angle));
+        const rotatedY =
+          centerY + (dx * Math.sin(angle) + dy * Math.cos(angle));
 
         let x = rotatedX;
         let y = rotatedY;
-        
+
         if (x < 0) x += 1;
         if (x > 1) x -= 1;
         if (y < 0) y += 1;
@@ -188,8 +195,10 @@ export function StarfallTheme() {
         const screenY = y * canvasHeight;
 
         if (star.type === 'sparkle' && quality !== 'low') {
-          const sparkle = shouldReduceMotion ? 1 :
-            Math.sin(time * star.sparkleSpeed + star.sparklePhase) * 0.5 + 0.5;
+          const sparkle = shouldReduceMotion
+            ? 1
+            : Math.sin(time * star.sparkleSpeed + star.sparklePhase) * 0.5 +
+              0.5;
           const size = star.size * (1 + sparkle * 0.5);
 
           ctx.save();
@@ -206,7 +215,14 @@ export function StarfallTheme() {
           ctx.lineTo(size * 0.3, -size * 0.3);
           ctx.closePath();
 
-          const starGradient = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 3);
+          const starGradient = ctx.createRadialGradient(
+            0,
+            0,
+            0,
+            0,
+            0,
+            size * 3
+          );
           starGradient.addColorStop(0, star.color);
           starGradient.addColorStop(0.5, star.color + '80');
           starGradient.addColorStop(1, 'transparent');
@@ -243,19 +259,20 @@ export function StarfallTheme() {
 
     const drawPetals = () => {
       if (shouldReduceMotion) return;
-      
+
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
 
       petals.forEach((petal) => {
         petal.y += petal.fallSpeed;
-        
-        const swayOffset = Math.sin(time * petal.swaySpeed) * petal.swayAmount * 0.00001;
+
+        const swayOffset =
+          Math.sin(time * petal.swaySpeed) * petal.swayAmount * 0.00001;
         petal.x += swayOffset;
         petal.rotation += petal.rotationSpeed;
 
         if (petal.y > 1.05) petal.y = -0.05;
-        
+
         if (petal.x > 1.05) petal.x = -0.05;
         if (petal.x < -0.05) petal.x = 1.05;
 
@@ -266,8 +283,10 @@ export function StarfallTheme() {
 
         const dx = petal.x - centerX;
         const dy = petal.y - centerY;
-        const rotatedX = centerX + (dx * Math.cos(angle) - dy * Math.sin(angle));
-        const rotatedY = centerY + (dx * Math.sin(angle) + dy * Math.cos(angle));
+        const rotatedX =
+          centerX + (dx * Math.cos(angle) - dy * Math.sin(angle));
+        const rotatedY =
+          centerY + (dx * Math.sin(angle) + dy * Math.cos(angle));
 
         const x = Math.max(0, Math.min(1, rotatedX)) * canvasWidth;
         const y = Math.max(0, Math.min(1, rotatedY)) * canvasHeight;
@@ -296,7 +315,14 @@ export function StarfallTheme() {
           -petal.size
         );
 
-        const petalGradient = ctx.createRadialGradient(0, 0, 0, 0, 0, petal.size);
+        const petalGradient = ctx.createRadialGradient(
+          0,
+          0,
+          0,
+          0,
+          0,
+          petal.size
+        );
         petalGradient.addColorStop(0, petal.color);
         petalGradient.addColorStop(0.7, petal.color + '80');
         petalGradient.addColorStop(1, petal.color + '00');
@@ -311,7 +337,7 @@ export function StarfallTheme() {
 
     const drawEnergyParticles = () => {
       if (quality === 'low') return;
-      
+
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
 
@@ -329,8 +355,9 @@ export function StarfallTheme() {
 
         const x = particle.x * canvasWidth;
         const y = particle.y * canvasHeight;
-        const pulse = shouldReduceMotion ? 1 :
-          Math.sin(time * particle.pulseSpeed) * 0.5 + 0.5;
+        const pulse = shouldReduceMotion
+          ? 1
+          : Math.sin(time * particle.pulseSpeed) * 0.5 + 0.5;
         const size = particle.size * (1 + pulse * 0.5);
 
         ctx.beginPath();
@@ -353,7 +380,7 @@ export function StarfallTheme() {
 
     const createShootingStar = () => {
       if (shouldReduceMotion || quality === 'low') return;
-      
+
       if (shootingStars.length < 3 && Math.random() < 0.0028) {
         const star: ShootingStar = {
           x: Math.random(),
@@ -393,7 +420,8 @@ export function StarfallTheme() {
           const x = Math.max(0, Math.min(1, point.x)) * canvasWidth;
           const y = Math.max(0, Math.min(1, point.y)) * canvasHeight;
           const size = ((star.trail.length - i) / star.trail.length) * 3;
-          const opacity = ((star.trail.length - i) / star.trail.length) * star.opacity;
+          const opacity =
+            ((star.trail.length - i) / star.trail.length) * star.opacity;
 
           ctx.beginPath();
           ctx.arc(x, y, size, 0, Math.PI * 2);
@@ -410,9 +438,19 @@ export function StarfallTheme() {
         ctx.fillStyle = `rgba(255, 255, 255, ${star.opacity})`;
         ctx.fill();
 
-        const headGlow = ctx.createRadialGradient(headX, headY, 0, headX, headY, 15);
+        const headGlow = ctx.createRadialGradient(
+          headX,
+          headY,
+          0,
+          headX,
+          headY,
+          15
+        );
         headGlow.addColorStop(0, `rgba(255, 255, 255, ${star.opacity * 0.8})`);
-        headGlow.addColorStop(0.5, `rgba(255, 210, 210, ${star.opacity * 0.4})`);
+        headGlow.addColorStop(
+          0.5,
+          `rgba(255, 210, 210, ${star.opacity * 0.4})`
+        );
         headGlow.addColorStop(1, 'transparent');
         ctx.fillStyle = headGlow;
         ctx.beginPath();

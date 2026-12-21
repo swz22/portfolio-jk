@@ -32,7 +32,7 @@ export function Hero() {
             </h1>
 
             <p className="mb-8 text-xl text-muted-foreground md:text-2xl">
-              <TypingAnimation 
+              <TypingAnimation
                 text="Senior Full-Stack Engineer"
                 speed={80}
                 delay={1000}
@@ -72,10 +72,10 @@ export function Hero() {
               </div>
               <div className="hidden h-12 w-px bg-border sm:block" />
               <div className="text-center sm:text-left">
-                <p className="text-3xl font-bold text-primary xl:whitespace-nowrap">DFW Airport</p>
-                <p className="text-sm text-muted-foreground">
-                  Current Company
+                <p className="text-3xl font-bold text-primary xl:whitespace-nowrap">
+                  DFW Airport
                 </p>
+                <p className="text-sm text-muted-foreground">Current Company</p>
               </div>
             </div>
           </motion.div>

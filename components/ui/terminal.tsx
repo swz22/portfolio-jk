@@ -81,14 +81,14 @@ Type 'help' for available commands.`,
   const playRPS = (playerChoice: string) => {
     const choices = ['rock', 'paper', 'scissors'];
     const computerChoice = choices[Math.floor(Math.random() * 3)];
-    
+
     let result = '';
     let resultEmoji = '';
-    
+
     if (playerChoice === computerChoice) {
       result = "It's a DRAW!";
       resultEmoji = '🤝';
-      setGameState(prev => ({ ...prev, draws: prev.draws + 1 }));
+      setGameState((prev) => ({ ...prev, draws: prev.draws + 1 }));
     } else if (
       (playerChoice === 'rock' && computerChoice === 'scissors') ||
       (playerChoice === 'paper' && computerChoice === 'rock') ||
@@ -96,11 +96,11 @@ Type 'help' for available commands.`,
     ) {
       result = 'You WIN!';
       resultEmoji = '🎉';
-      setGameState(prev => ({ ...prev, wins: prev.wins + 1 }));
+      setGameState((prev) => ({ ...prev, wins: prev.wins + 1 }));
     } else {
       result = 'You LOSE!';
       resultEmoji = '😢';
-      setGameState(prev => ({ ...prev, losses: prev.losses + 1 }));
+      setGameState((prev) => ({ ...prev, losses: prev.losses + 1 }));
     }
 
     const output = `
@@ -130,7 +130,7 @@ Type 'quit' to exit the game`;
     // Handle game commands
     if (gameState.isPlaying) {
       if (trimmedCmd === 'quit' || trimmedCmd === 'exit') {
-        setGameState(prev => ({ ...prev, isPlaying: false }));
+        setGameState((prev) => ({ ...prev, isPlaying: false }));
         output = `Thanks for playing! 
 Final Score: ${gameState.wins} wins, ${gameState.losses} losses, ${gameState.draws} draws
         
@@ -138,7 +138,12 @@ Type 'game' to play again!`;
       } else if (['rock', 'paper', 'scissors'].includes(trimmedCmd)) {
         output = playRPS(trimmedCmd);
       } else if (['r', 'p', 's'].includes(trimmedCmd)) {
-        const fullChoice = trimmedCmd === 'r' ? 'rock' : trimmedCmd === 'p' ? 'paper' : 'scissors';
+        const fullChoice =
+          trimmedCmd === 'r'
+            ? 'rock'
+            : trimmedCmd === 'p'
+              ? 'paper'
+              : 'scissors';
         output = playRPS(fullChoice);
       } else {
         output = `Invalid move! Choose 'rock' (r), 'paper' (p), or 'scissors' (s)
@@ -371,7 +376,7 @@ Check out my projects with 'projects' command.`;
     }
   };
 
- return (
+  return (
     <div className="terminal-container flex h-[450px] w-full flex-col rounded-xl border-2 border-white/20 bg-black/80 p-6 font-mono text-sm shadow-2xl">
       <div className="terminal-header mb-4 flex select-none items-center gap-2">
         <div className="flex gap-2">
@@ -409,7 +414,11 @@ Check out my projects with 'projects' command.`;
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           className="flex-1 bg-transparent placeholder-muted-foreground outline-none"
-          placeholder={gameState.isPlaying ? "rock, paper, scissors, or quit..." : "Type a command..."}
+          placeholder={
+            gameState.isPlaying
+              ? 'rock, paper, scissors, or quit...'
+              : 'Type a command...'
+          }
         />
       </div>
     </div>

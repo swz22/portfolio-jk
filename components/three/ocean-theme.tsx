@@ -28,10 +28,10 @@ export function OceanTheme() {
       alpha: false,
       desynchronized: true,
     });
-    
+
     // Early return if context is not available
     if (!ctx) return;
-    
+
     // After this point, we know ctx is not null, so we assert it
     const context = ctx as CanvasRenderingContext2D;
 
@@ -98,15 +98,19 @@ export function OceanTheme() {
         this.vy = (Math.random() - 0.5) * 3;
         this.size = 12 + Math.random() * 18;
         this.maxSpeed = 2.5 + Math.random() * 1.5;
-        this.colorScheme = colors.fish[Math.floor(Math.random() * colors.fish.length)];
+        this.colorScheme =
+          colors.fish[Math.floor(Math.random() * colors.fish.length)];
         this.tailAnimation = 0;
         this.finAnimation = 0;
         this.glowIntensity = 0.5 + Math.random() * 0.5;
         this.trail = [];
-        this.maxTrailLength = quality === 'low' ? 5 : quality === 'medium' ? 10 : 15;
+        this.maxTrailLength =
+          quality === 'low' ? 5 : quality === 'medium' ? 10 : 15;
         this.personality = Math.random();
         this.speedMultiplier = 0.8 + Math.random() * 0.4;
-        this.pattern = ['stripes', 'spots', 'solid', 'gradient'][Math.floor(Math.random() * 4)];
+        this.pattern = ['stripes', 'spots', 'solid', 'gradient'][
+          Math.floor(Math.random() * 4)
+        ];
       }
 
       update(fishArray: Fish[]): void {
@@ -121,9 +125,12 @@ export function OceanTheme() {
         }
 
         // Flocking behavior
-        let avgX = 0, avgY = 0;
-        let avgVx = 0, avgVy = 0;
-        let separateX = 0, separateY = 0;
+        let avgX = 0,
+          avgY = 0;
+        let avgVx = 0,
+          avgVy = 0;
+        let separateX = 0,
+          separateY = 0;
         let neighbors = 0;
 
         fishArray.forEach((other) => {
@@ -232,7 +239,12 @@ export function OceanTheme() {
             const alpha = (i / this.trail.length) * 0.3;
             const prevPoint = this.trail[i - 1];
 
-            const gradient = ctx.createLinearGradient(prevPoint.x, prevPoint.y, point.x, point.y);
+            const gradient = ctx.createLinearGradient(
+              prevPoint.x,
+              prevPoint.y,
+              point.x,
+              point.y
+            );
             gradient.addColorStop(0, `rgba(255, 255, 255, 0)`);
             gradient.addColorStop(1, `rgba(255, 255, 255, ${alpha * 0.5})`);
 
@@ -255,7 +267,14 @@ export function OceanTheme() {
         // Glow effect
         if (quality !== 'low') {
           const glowSize = this.size * 2.5 * this.glowIntensity;
-          const glowGradient = ctx.createRadialGradient(0, 0, 0, 0, 0, glowSize);
+          const glowGradient = ctx.createRadialGradient(
+            0,
+            0,
+            0,
+            0,
+            0,
+            glowSize
+          );
           glowGradient.addColorStop(0, this.colorScheme.glow + '40');
           glowGradient.addColorStop(0.5, this.colorScheme.glow + '20');
           glowGradient.addColorStop(1, 'transparent');
@@ -267,7 +286,12 @@ export function OceanTheme() {
         ctx.beginPath();
         ctx.ellipse(0, 0, this.size, this.size * 0.6, 0, 0, Math.PI * 2);
 
-        const bodyGradient = ctx.createLinearGradient(-this.size, -this.size * 0.6, this.size, this.size * 0.6);
+        const bodyGradient = ctx.createLinearGradient(
+          -this.size,
+          -this.size * 0.6,
+          this.size,
+          this.size * 0.6
+        );
         bodyGradient.addColorStop(0, this.colorScheme.secondary);
         bodyGradient.addColorStop(0.5, this.colorScheme.primary);
         bodyGradient.addColorStop(1, this.colorScheme.secondary);
@@ -280,11 +304,26 @@ export function OceanTheme() {
 
         ctx.beginPath();
         ctx.moveTo(-this.size * 0.8, 0);
-        ctx.quadraticCurveTo(-this.size * 1.3, -tailSize + tailWave, -this.size * 2, -tailSize * 1.2 + tailWave);
+        ctx.quadraticCurveTo(
+          -this.size * 1.3,
+          -tailSize + tailWave,
+          -this.size * 2,
+          -tailSize * 1.2 + tailWave
+        );
         ctx.lineTo(-this.size * 1.8, tailWave);
-        ctx.quadraticCurveTo(-this.size * 1.3, tailSize + tailWave, -this.size * 0.8, 0);
+        ctx.quadraticCurveTo(
+          -this.size * 1.3,
+          tailSize + tailWave,
+          -this.size * 0.8,
+          0
+        );
 
-        const tailGradient = ctx.createLinearGradient(-this.size * 0.8, 0, -this.size * 2, 0);
+        const tailGradient = ctx.createLinearGradient(
+          -this.size * 0.8,
+          0,
+          -this.size * 2,
+          0
+        );
         tailGradient.addColorStop(0, this.colorScheme.primary);
         tailGradient.addColorStop(1, this.colorScheme.secondary + '88');
         ctx.fillStyle = tailGradient;
@@ -302,7 +341,13 @@ export function OceanTheme() {
 
         ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
         ctx.beginPath();
-        ctx.arc(eyeX + eyeSize * 0.3, eyeY - eyeSize * 0.3, eyeSize * 0.3, 0, Math.PI * 2);
+        ctx.arc(
+          eyeX + eyeSize * 0.3,
+          eyeY - eyeSize * 0.3,
+          eyeSize * 0.3,
+          0,
+          Math.PI * 2
+        );
         ctx.fill();
 
         ctx.restore();
@@ -466,9 +511,18 @@ export function OceanTheme() {
         );
 
         const intensity = 0.5 + Math.sin(this.phase * 2) * 0.3;
-        gradient.addColorStop(0, `rgba(100, 200, 255, ${this.opacity * intensity})`);
-        gradient.addColorStop(0.3, `rgba(50, 150, 255, ${this.opacity * intensity * 0.7})`);
-        gradient.addColorStop(0.7, `rgba(0, 100, 200, ${this.opacity * intensity * 0.3})`);
+        gradient.addColorStop(
+          0,
+          `rgba(100, 200, 255, ${this.opacity * intensity})`
+        );
+        gradient.addColorStop(
+          0.3,
+          `rgba(50, 150, 255, ${this.opacity * intensity * 0.7})`
+        );
+        gradient.addColorStop(
+          0.7,
+          `rgba(0, 100, 200, ${this.opacity * intensity * 0.3})`
+        );
         gradient.addColorStop(1, 'transparent');
 
         ctx.fillStyle = gradient;
@@ -516,7 +570,8 @@ export function OceanTheme() {
         this.y = y;
         this.branches = [];
         this.type = Math.floor(Math.random() * 3);
-        this.baseColor = colors.coral[Math.floor(Math.random() * colors.coral.length)];
+        this.baseColor =
+          colors.coral[Math.floor(Math.random() * colors.coral.length)];
         this.size = 60 + Math.random() * 80;
         this.swayPhase = Math.random() * Math.PI * 2;
         this.glowPulse = Math.random() * Math.PI * 2;
@@ -528,7 +583,8 @@ export function OceanTheme() {
         const branchCount = 8 + Math.floor(Math.random() * 12);
 
         for (let i = 0; i < branchCount; i++) {
-          const angle = (Math.PI * 2 / branchCount) * i + (Math.random() - 0.5) * 0.5;
+          const angle =
+            ((Math.PI * 2) / branchCount) * i + (Math.random() - 0.5) * 0.5;
           const length = this.size * (0.6 + Math.random() * 0.6);
 
           const branch = {
@@ -572,8 +628,12 @@ export function OceanTheme() {
             const distance = (i + 1) * (branch.length / branch.segments.length);
             currentAngle += segment.angleOffset + sway * i * 0.1;
 
-            segment.x = currentX + Math.cos(currentAngle) * (distance / branch.segments.length);
-            segment.y = currentY + Math.sin(currentAngle) * (distance / branch.segments.length);
+            segment.x =
+              currentX +
+              Math.cos(currentAngle) * (distance / branch.segments.length);
+            segment.y =
+              currentY +
+              Math.sin(currentAngle) * (distance / branch.segments.length);
 
             currentX = segment.x;
             currentY = segment.y;
@@ -589,12 +649,24 @@ export function OceanTheme() {
 
         // Base glow
         if (quality !== 'low') {
-          const baseGlow = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size * 1.5);
+          const baseGlow = ctx.createRadialGradient(
+            0,
+            0,
+            0,
+            0,
+            0,
+            this.size * 1.5
+          );
           baseGlow.addColorStop(0, this.baseColor + '33');
           baseGlow.addColorStop(0.5, this.baseColor + '1A');
           baseGlow.addColorStop(1, 'transparent');
           ctx.fillStyle = baseGlow;
-          ctx.fillRect(-this.size * 1.5, -this.size * 1.5, this.size * 3, this.size * 3);
+          ctx.fillRect(
+            -this.size * 1.5,
+            -this.size * 1.5,
+            this.size * 3,
+            this.size * 3
+          );
         }
 
         // Draw branches
@@ -602,7 +674,12 @@ export function OceanTheme() {
           ctx.save();
 
           const lastSegment = branch.segments[branch.segments.length - 1];
-          const branchGradient = ctx.createLinearGradient(0, 0, lastSegment.x, lastSegment.y);
+          const branchGradient = ctx.createLinearGradient(
+            0,
+            0,
+            lastSegment.x,
+            lastSegment.y
+          );
           branchGradient.addColorStop(0, this.baseColor);
           branchGradient.addColorStop(0.7, this.baseColor + 'CC');
           branchGradient.addColorStop(1, this.baseColor + '66');
@@ -639,7 +716,9 @@ export function OceanTheme() {
                   segment.y,
                   polypSize * 2
                 );
-                const alphaHex = Math.floor(glowIntensity * 255).toString(16).padStart(2, '0');
+                const alphaHex = Math.floor(glowIntensity * 255)
+                  .toString(16)
+                  .padStart(2, '0');
                 polypGlow.addColorStop(0, '#FFFFFF' + alphaHex);
                 polypGlow.addColorStop(0.5, this.baseColor + '88');
                 polypGlow.addColorStop(1, 'transparent');
@@ -656,7 +735,14 @@ export function OceanTheme() {
         });
 
         // Center core
-        const coreGradient = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size * 0.3);
+        const coreGradient = ctx.createRadialGradient(
+          0,
+          0,
+          0,
+          0,
+          0,
+          this.size * 0.3
+        );
         coreGradient.addColorStop(0, this.baseColor);
         coreGradient.addColorStop(0.5, this.baseColor + 'DD');
         coreGradient.addColorStop(1, this.baseColor + '88');
@@ -709,7 +795,14 @@ export function OceanTheme() {
         const y = (Math.cos(time * 0.0008 + i * 0.7) + 1) * height * 0.5;
         const size = 60 + Math.sin(time * 0.002 + i) * 30;
 
-        const causticGradient = context.createRadialGradient(x, y, 0, x, y, size);
+        const causticGradient = context.createRadialGradient(
+          x,
+          y,
+          0,
+          x,
+          y,
+          size
+        );
         causticGradient.addColorStop(0, 'rgba(100, 255, 255, 0.3)');
         causticGradient.addColorStop(0.4, 'rgba(50, 200, 255, 0.15)');
         causticGradient.addColorStop(0.7, 'rgba(0, 150, 255, 0.05)');

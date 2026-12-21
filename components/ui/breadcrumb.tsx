@@ -16,10 +16,26 @@ export function Breadcrumb() {
 
   const sections: BreadcrumbItem[] = [
     { label: 'Home', section: 'hero', isActive: activeSection === 'hero' },
-    { label: 'Projects', section: 'projects', isActive: activeSection === 'projects' },
-    { label: 'Skills', section: 'skills', isActive: activeSection === 'skills' },
-    { label: 'Experience', section: 'experience', isActive: activeSection === 'experience' },
-    { label: 'Contact', section: 'contact', isActive: activeSection === 'contact' },
+    {
+      label: 'Projects',
+      section: 'projects',
+      isActive: activeSection === 'projects',
+    },
+    {
+      label: 'Skills',
+      section: 'skills',
+      isActive: activeSection === 'skills',
+    },
+    {
+      label: 'Experience',
+      section: 'experience',
+      isActive: activeSection === 'experience',
+    },
+    {
+      label: 'Contact',
+      section: 'contact',
+      isActive: activeSection === 'contact',
+    },
   ];
 
   useEffect(() => {
@@ -30,7 +46,13 @@ export function Breadcrumb() {
     if (!mounted) return;
 
     const handleScroll = () => {
-      const sectionNames = ['hero', 'projects', 'skills', 'experience', 'contact'];
+      const sectionNames = [
+        'hero',
+        'projects',
+        'skills',
+        'experience',
+        'contact',
+      ];
       const scrollPosition = window.scrollY + 200;
 
       for (const section of sectionNames) {
@@ -56,7 +78,7 @@ export function Breadcrumb() {
 
   if (!mounted) return null;
 
-  const activeSectionIndex = sections.findIndex(s => s.isActive);
+  const activeSectionIndex = sections.findIndex((s) => s.isActive);
 
   return (
     <motion.div
@@ -71,8 +93,8 @@ export function Breadcrumb() {
           <motion.div
             className="absolute left-1/2 top-0 w-0.5 -translate-x-1/2 bg-primary"
             initial={{ height: 0 }}
-            animate={{ 
-              height: `${(activeSectionIndex / (sections.length - 1)) * 100}%` 
+            animate={{
+              height: `${(activeSectionIndex / (sections.length - 1)) * 100}%`,
             }}
             transition={{ duration: 0.3 }}
           />
@@ -102,7 +124,7 @@ export function Breadcrumb() {
                     item.isActive ? 'bg-primary-foreground' : 'bg-transparent'
                   )}
                 />
-                
+
                 {/* Tooltip */}
                 <div className="absolute left-8 z-10 whitespace-nowrap rounded-md bg-background/90 px-2 py-1 text-xs font-medium text-foreground opacity-0 shadow-lg backdrop-blur-sm transition-opacity group-hover:opacity-100">
                   {item.label}

@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { z } from 'zod';
 
-
 const resend = new Resend(process.env.RESEND_API_KEY);
 const contactSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -17,24 +16,29 @@ const MAX_REQUESTS_PER_WINDOW = 3;
 function checkRateLimit(ip: string): boolean {
   const now = Date.now();
   const requests = rateLimitMap.get(ip) || [];
-  const recentRequests = requests.filter(time => now - time < RATE_LIMIT_WINDOW);
-  
+  const recentRequests = requests.filter(
+    (time) => now - time < RATE_LIMIT_WINDOW
+  );
+
   if (recentRequests.length >= MAX_REQUESTS_PER_WINDOW) {
     return false;
   }
-  
+
   recentRequests.push(now);
   rateLimitMap.set(ip, recentRequests);
-  
+
   return true;
 }
 
 export async function POST(request: NextRequest) {
   try {
-    const ip = request.ip || request.headers.get('x-forwarded-for') || 'unknown';
+    const ip =
+      request.ip || request.headers.get('x-forwarded-for') || 'unknown';
     if (!checkRateLimit(ip)) {
       return NextResponse.json(
-        { error: 'Too many requests. Please wait a moment before trying again.' },
+        {
+          error: 'Too many requests. Please wait a moment before trying again.',
+        },
         { status: 429 }
       );
     }
@@ -44,12 +48,12 @@ export async function POST(request: NextRequest) {
 
     if (!validationResult.success) {
       return NextResponse.json(
-        { 
+        {
           error: 'Validation failed',
-          details: validationResult.error.errors.map(err => ({
+          details: validationResult.error.errors.map((err) => ({
             field: err.path.join('.'),
-            message: err.message
-          }))
+            message: err.message,
+          })),
         },
         { status: 400 }
       );
@@ -60,7 +64,7 @@ export async function POST(request: NextRequest) {
     console.log('📧 Processing contact form submission...');
     console.log('🔑 API Key present:', !!process.env.RESEND_API_KEY);
     console.log('📨 Contact Email:', process.env.CONTACT_EMAIL);
-    
+
     if (!process.env.RESEND_API_KEY) {
       console.log('❌ Contact form submission (Resend not configured):', {
         name,
@@ -68,7 +72,7 @@ export async function POST(request: NextRequest) {
         subject,
         message,
       });
-      
+
       return NextResponse.json(
         { message: 'Message received! (Demo mode - email not sent)' },
         { status: 200 }
@@ -132,24 +136,28 @@ Time: ${new Date().toLocaleString()}
     console.log('Email sent successfully:', emailData);
 
     return NextResponse.json(
-      { message: 'Message sent successfully! I\'ll get back to you soon.' },
+      { message: "Message sent successfully! I'll get back to you soon." },
       { status: 200 }
     );
-
   } catch (error) {
     console.error('Contact form error:', error);
-    
+
     if (error instanceof Error) {
       if (error.message.includes('API key')) {
         return NextResponse.json(
-          { error: 'Email service configuration error. Please try again later.' },
+          {
+            error: 'Email service configuration error. Please try again later.',
+          },
           { status: 500 }
         );
       }
-      
+
       if (error.message.includes('rate limit')) {
         return NextResponse.json(
-          { error: 'Rate limit exceeded. Please wait before sending another message.' },
+          {
+            error:
+              'Rate limit exceeded. Please wait before sending another message.',
+          },
           { status: 429 }
         );
       }

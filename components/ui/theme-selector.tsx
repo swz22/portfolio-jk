@@ -79,7 +79,7 @@ export function ThemeSelector() {
                       setIsOpen(false);
                     }}
                     className={cn(
-                      'flex w-full items-center justify-between rounded-md px-2 py-1 transition-all text-xs',
+                      'flex w-full items-center justify-between rounded-md px-2 py-1 text-xs transition-all',
                       'hover:bg-secondary/50',
                       currentTheme === theme.id && 'bg-secondary'
                     )}

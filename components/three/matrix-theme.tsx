@@ -34,7 +34,8 @@ export function MatrixTheme() {
     let canvasWidth = 0;
     let canvasHeight = 0;
 
-    const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const chars =
+      'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
     const charArray = chars.split('');
     const fontSize = quality === 'low' ? 20 : quality === 'medium' ? 18 : 16;
     const columnWidth = fontSize * 1.5;
@@ -72,7 +73,7 @@ export function MatrixTheme() {
       canvasHeight = rect.height;
       canvas.width = canvasWidth;
       canvas.height = canvasHeight;
-      
+
       if (canvasWidth > 0 && canvasHeight > 0) {
         initializeMatrix();
       }
@@ -100,7 +101,7 @@ export function MatrixTheme() {
 
       columnsRef.current.forEach((column) => {
         if (column.length === 0) return;
-        
+
         column.forEach((char, charIndex) => {
           char.y += char.speed;
           char.changeCounter++;
@@ -117,7 +118,7 @@ export function MatrixTheme() {
 
           const distanceFromMouse = Math.sqrt(
             Math.pow(char.x - mouseRef.current.x, 2) +
-            Math.pow(char.y - mouseRef.current.y, 2)
+              Math.pow(char.y - mouseRef.current.y, 2)
           );
 
           let brightness = 1;
@@ -126,9 +127,9 @@ export function MatrixTheme() {
           }
 
           const isHead = charIndex === column.length - 1;
-          
+
           ctx.font = `${char.fontSize}px monospace`;
-          
+
           if (isHead) {
             ctx.shadowBlur = 15;
             ctx.shadowColor = '#00ff00';

@@ -91,7 +91,9 @@ export const EmailIcon = ({
 // Most skills use an emoji; a few use a real logo, named in the data files.
 // Sized in em so it matches the surrounding text, like an emoji would.
 export function SkillIcon({ icon }: { icon: string }) {
-  if (icon === 'azure') return <AzureIcon className="h-[1em] w-[1em] text-[#0078D4]" />;
-  if (icon === 'openai') return <OpenAIIcon className="h-[1em] w-[1em] text-white" />;
+  if (icon === 'azure')
+    return <AzureIcon className="h-[1em] w-[1em] text-[#0078D4]" />;
+  if (icon === 'openai')
+    return <OpenAIIcon className="h-[1em] w-[1em] text-white" />;
   return <>{icon}</>;
 }

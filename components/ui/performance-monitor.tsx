@@ -53,8 +53,18 @@ export function PerformanceMonitor() {
                 className="rounded p-1 hover:bg-secondary"
                 aria-label="Close monitor"
               >
-                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                <svg
+                  className="h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
                 </svg>
               </button>
             </div>
@@ -83,7 +93,11 @@ export function PerformanceMonitor() {
 
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Performance:</span>
-                <span className={isLowPerformance ? 'text-red-500' : 'text-green-500'}>
+                <span
+                  className={
+                    isLowPerformance ? 'text-red-500' : 'text-green-500'
+                  }
+                >
                   {isLowPerformance ? 'LOW' : 'GOOD'}
                 </span>
               </div>
@@ -112,9 +126,9 @@ export function PerformanceMonitor() {
         <motion.button
           onClick={() => setIsVisible(!isVisible)}
           className={cn(
-            "flex h-8 w-8 items-center justify-center rounded-full text-xs font-mono transition-all",
-            "border border-border bg-background/80 backdrop-blur-sm",
-            "hover:bg-background/90 hover:scale-110",
+            'flex h-8 w-8 items-center justify-center rounded-full font-mono text-xs transition-all',
+            'border border-border bg-background/80 backdrop-blur-sm',
+            'hover:scale-110 hover:bg-background/90',
             getFPSColor(metrics.fps)
           )}
           whileHover={{ scale: 1.1 }}

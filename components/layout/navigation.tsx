@@ -78,7 +78,7 @@ export function Navigation() {
                         target?.scrollIntoView({ behavior: 'smooth' });
                       }}
                       className={cn(
-                        'text-sm font-medium transition-all duration-200 hover:text-primary focus:text-primary focus:outline-none focus:ring-2 focus:ring-primary/20 focus:rounded-md px-2 py-1',
+                        'px-2 py-1 text-sm font-medium transition-all duration-200 hover:text-primary focus:rounded-md focus:text-primary focus:outline-none focus:ring-2 focus:ring-primary/20',
                         mounted && activeSection === item.href.substring(1)
                           ? 'text-primary'
                           : 'text-muted-foreground'

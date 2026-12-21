@@ -45,7 +45,7 @@ export function ScrollToTop() {
           className={cn(
             'fixed bottom-20 right-4 z-[45] rounded-full p-2.5 shadow-lg transition-all md:p-3',
             'bg-primary text-primary-foreground',
-            'hover:bg-primary/90 hover:shadow-xl hover:scale-110',
+            'hover:scale-110 hover:bg-primary/90 hover:shadow-xl',
             'focus:outline-none focus:ring-2 focus:ring-primary/20'
           )}
           whileHover={{ scale: 1.1 }}

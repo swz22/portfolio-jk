@@ -58,25 +58,27 @@ export function ContactForm() {
         if (response.ok) {
           setSubmitStatus({
             type: 'success',
-            message: result.message || 'Message sent successfully!'
+            message: result.message || 'Message sent successfully!',
           });
           reset();
         } else if (response.status === 429) {
           setSubmitStatus({
             type: 'rate-limit',
-            message: result.error || 'Rate limit exceeded. Please wait before trying again.'
+            message:
+              result.error ||
+              'Rate limit exceeded. Please wait before trying again.',
           });
         } else {
           setSubmitStatus({
             type: 'error',
-            message: result.error || 'Something went wrong. Please try again.'
+            message: result.error || 'Something went wrong. Please try again.',
           });
         }
       } catch (error) {
         console.error('Contact form submission error:', error);
         setSubmitStatus({
           type: 'error',
-          message: 'Network error. Please check your connection and try again.'
+          message: 'Network error. Please check your connection and try again.',
         });
       } finally {
         setIsSubmitting(false);
@@ -108,7 +110,8 @@ export function ContactForm() {
                 id="name"
                 className={cn(
                   'w-full rounded-lg border bg-background px-4 py-2 transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20',
-                  errors.name && 'border-destructive focus:border-destructive focus:ring-destructive/20'
+                  errors.name &&
+                    'border-destructive focus:border-destructive focus:ring-destructive/20'
                 )}
                 placeholder="Your name"
                 disabled={isSubmitting}
@@ -137,7 +140,8 @@ export function ContactForm() {
                 id="email"
                 className={cn(
                   'w-full rounded-lg border bg-background px-4 py-2 transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20',
-                  errors.email && 'border-destructive focus:border-destructive focus:ring-destructive/20'
+                  errors.email &&
+                    'border-destructive focus:border-destructive focus:ring-destructive/20'
                 )}
                 placeholder="you@company.com"
                 disabled={isSubmitting}
@@ -173,7 +177,8 @@ export function ContactForm() {
               maxLength={100}
               className={cn(
                 'w-full rounded-lg border bg-background px-4 py-2 transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20',
-                errors.subject && 'border-destructive focus:border-destructive focus:ring-destructive/20'
+                errors.subject &&
+                  'border-destructive focus:border-destructive focus:ring-destructive/20'
               )}
               placeholder="What can I help you with?"
               disabled={isSubmitting}
@@ -207,8 +212,9 @@ export function ContactForm() {
               rows={6}
               maxLength={2000}
               className={cn(
-                'w-full rounded-lg border bg-background px-4 py-2 transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 resize-y',
-                errors.message && 'border-destructive focus:border-destructive focus:ring-destructive/20'
+                'w-full resize-y rounded-lg border bg-background px-4 py-2 transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20',
+                errors.message &&
+                  'border-destructive focus:border-destructive focus:ring-destructive/20'
               )}
               placeholder="Tell me about your project, ask a question, or just say hello!"
               disabled={isSubmitting}
@@ -277,26 +283,59 @@ export function ContactForm() {
                 exit={{ opacity: 0, y: -10, scale: 0.95 }}
                 className={cn(
                   'rounded-lg p-4 shadow-sm',
-                  submitStatus.type === 'success' && 'bg-green-500/10 text-green-600 border border-green-500/20',
-                  submitStatus.type === 'error' && 'bg-red-500/10 text-red-600 border border-red-500/20',
-                  submitStatus.type === 'rate-limit' && 'bg-yellow-500/10 text-yellow-600 border border-yellow-500/20'
+                  submitStatus.type === 'success' &&
+                    'border border-green-500/20 bg-green-500/10 text-green-600',
+                  submitStatus.type === 'error' &&
+                    'border border-red-500/20 bg-red-500/10 text-red-600',
+                  submitStatus.type === 'rate-limit' &&
+                    'border border-yellow-500/20 bg-yellow-500/10 text-yellow-600'
                 )}
               >
                 <div className="flex items-start gap-3">
                   <div className="flex-shrink-0">
                     {submitStatus.type === 'success' && (
-                      <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      <svg
+                        className="h-5 w-5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
                       </svg>
                     )}
                     {submitStatus.type === 'error' && (
-                      <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      <svg
+                        className="h-5 w-5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
                       </svg>
                     )}
                     {submitStatus.type === 'rate-limit' && (
-                      <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      <svg
+                        className="h-5 w-5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
                       </svg>
                     )}
                   </div>
@@ -306,7 +345,7 @@ export function ContactForm() {
                       {submitStatus.type === 'error' && '❌ Error'}
                       {submitStatus.type === 'rate-limit' && '⏰ Rate Limited'}
                     </p>
-                    <p className="text-sm opacity-90 mt-1">
+                    <p className="mt-1 text-sm opacity-90">
                       {submitStatus.message}
                     </p>
                   </div>

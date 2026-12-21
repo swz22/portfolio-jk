@@ -23,7 +23,11 @@ export const SkillCard = memo(function SkillCard({
     <motion.div
       initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.5, delay: index * 0.1 }}
+      transition={
+        shouldReduceMotion
+          ? { duration: 0 }
+          : { duration: 0.5, delay: index * 0.1 }
+      }
       style={{ transform: 'translateZ(0)' }}
       className="h-full"
     >

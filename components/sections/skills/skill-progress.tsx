@@ -22,7 +22,11 @@ export function SkillProgress({ skill, index }: SkillProgressProps) {
       ref={ref}
       initial={shouldReduceMotion ? false : { opacity: 0, x: -20 }}
       animate={isVisible ? { opacity: 1, x: 0 } : {}}
-      transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.5, delay: index * 0.1 }}
+      transition={
+        shouldReduceMotion
+          ? { duration: 0 }
+          : { duration: 0.5, delay: index * 0.1 }
+      }
       className="select-none space-y-1"
       style={{ transform: 'translateZ(0)' }}
     >
@@ -51,7 +55,7 @@ export function SkillProgress({ skill, index }: SkillProgressProps) {
           initial={{ width: 0 }}
           animate={isVisible ? { width: `${skill.proficiency}%` } : {}}
           transition={
-            shouldReduceMotion 
+            shouldReduceMotion
               ? { duration: 0 }
               : {
                   duration: 1,

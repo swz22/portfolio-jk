@@ -44,7 +44,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
               variant === 'outline',
             'bg-secondary text-secondary-foreground hover:bg-secondary/80 active:bg-secondary/90':
               variant === 'secondary',
-            'hover:bg-accent hover:text-accent-foreground active:bg-accent/90': 
+            'hover:bg-accent hover:text-accent-foreground active:bg-accent/90':
               variant === 'ghost',
             'text-primary underline-offset-4 hover:underline active:text-primary/90':
               variant === 'link',
@@ -63,11 +63,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       >
         {loading && (
-          <svg
-            className="h-4 w-4 animate-spin"
-            fill="none"
-            viewBox="0 0 24 24"
-          >
+          <svg className="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
             <circle
               className="opacity-25"
               cx="12"

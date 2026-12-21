@@ -25,23 +25,23 @@ const ScrollProgress = dynamic(
 
 const PerformanceMonitor = dynamic(
   () =>
-    import('@/components/ui/performance-monitor').then((mod) => mod.PerformanceMonitor),
+    import('@/components/ui/performance-monitor').then(
+      (mod) => mod.PerformanceMonitor
+    ),
   {
     ssr: false,
   }
 );
 
 const Breadcrumb = dynamic(
-  () =>
-    import('@/components/ui/breadcrumb').then((mod) => mod.Breadcrumb),
+  () => import('@/components/ui/breadcrumb').then((mod) => mod.Breadcrumb),
   {
     ssr: false,
   }
 );
 
 const ScrollToTop = dynamic(
-  () =>
-    import('@/components/ui/scroll-to-top').then((mod) => mod.ScrollToTop),
+  () => import('@/components/ui/scroll-to-top').then((mod) => mod.ScrollToTop),
   {
     ssr: false,
   }
