@@ -33,6 +33,15 @@ Type 'help' for available commands.`,
   });
   const inputRef = useRef<HTMLInputElement>(null);
   const terminalRef = useRef<HTMLDivElement>(null);
+
+  // Put the cursor in the terminal on load, but only with a mouse (not on touch screens, where
+  // it can pop up the keyboard) and without scrolling: a plain autoFocus scrolled phones down
+  // past the intro to reach the terminal.
+  useEffect(() => {
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      inputRef.current?.focus({ preventScroll: true });
+    }
+  }, []);
   const { currentTheme, setTheme, themes, isEffectsEnabled, toggleEffects } =
     useTheme();
 
@@ -401,7 +410,6 @@ Check out my projects with 'projects' command.`;
           onKeyDown={handleKeyDown}
           className="flex-1 bg-transparent placeholder-muted-foreground outline-none"
           placeholder={gameState.isPlaying ? "rock, paper, scissors, or quit..." : "Type a command..."}
-          autoFocus
         />
       </div>
     </div>
