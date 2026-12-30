@@ -118,6 +118,50 @@ export const projects: Project[] = [
     year: 2024,
   },
   {
+    id: 'ripple',
+    title: 'Ripple',
+    description:
+      'Interactive maps of how US flight delays start at one airport and spread plane by plane, built from 5.9 million public flight records, plus a live map of every airliner over the US.',
+    longDescription:
+      "Ripple follows every US airliner through its day to show where flight delays start and how far they travel. A Python pipeline links each plane's flights by tail number and splits every delay into time absorbed on the ground, delay carried to the next flight, and new delay, then traces the chains that spread one airport's bad day across the country. The model was checked against the airlines' own reports of delay caused by late planes and agrees 83% of the time. The website replays five of 2026's worst days on a WebGL map of thousands of moving planes, lets visitors click any plane to follow its delay from flight to flight, and adds airport pages, a year of trends, and a live map of US airspace with FAA ground stops. Past days are shipped as static files, so it runs entirely on free hosting and public data.",
+    highlights: [
+      "Delay replays - Watch one airport's delays spread across the US over 24 hours, with about 3,000 planes moving at once on the GPU",
+      'Follow a delay chain - Click any plane or trail to see its flights, where the delay began, and how much was passed on at each stop',
+      'Live airspace - Every airliner over the US in near real time, with FAA ground stops and delay programs compared against a normal day',
+      'Airport pages - The best hours to fly, what causes delay, and where each of the 50 busiest airports passes its delay on',
+      'Explore 2026 - Every day of 5.9 million flights, monthly trends, and how often each airline inherits delay from the previous flight',
+      "Validated model - Delay tracing agrees with the airlines' own reports 83% of the time across ten months",
+      'Data pipeline - Python and Polars turn 286 MB of monthly CSV files into compact files the website loads directly',
+      'Free to run - Static files for past days and one shared server route for live data, all on free tiers and public data',
+      'Accessible charts - Every chart has a table view, keyboard paths into the map, and checked color contrast in light and dark themes',
+      'Tested end to end - Unit tests for the pipeline and the web app, with linting and type checks on every push',
+    ],
+    challenges:
+      'Tracing delay needed a rule for how long a plane must sit on the ground, so I calibrated it against airline-reported causes and picked the shortest turnaround that reached peak agreement. Animating thousands of flights smoothly meant storing each replay day as parallel columns and computing positions on the GPU each frame, and the live map streams aircraft area by area from a free community feed while staying well inside its one-request-per-second limit.',
+    images: {
+      thumbnail: '/projects/ripple/thumbnail.jpg',
+      screenshots: [],
+    },
+    techStack: [
+      { name: 'Next.js 16', icon: '⚡', color: '#000000', proficiency: 95 },
+      { name: 'TypeScript', icon: '📘', color: '#3178C6', proficiency: 92 },
+      { name: 'deck.gl', icon: '🗺️', color: '#257DE0', proficiency: 85 },
+      { name: 'Python', icon: '🐍', color: '#3776AB', proficiency: 88 },
+      { name: 'Polars', icon: '🐻', color: '#CD792C', proficiency: 82 },
+      { name: 'ECharts', icon: '📊', color: '#AA344D', proficiency: 85 },
+      { name: 'Tailwind CSS', icon: '🎨', color: '#06B6D4', proficiency: 90 },
+      { name: 'Vercel', icon: '▲', color: '#000000', proficiency: 88 },
+    ],
+    metrics: {},
+    links: {
+      live: 'https://ripple-flights.vercel.app/',
+      github: 'https://github.com/swz22/ripple-flights',
+    },
+    featured: true,
+    category: 'production',
+    year: 2026,
+  },
+  {
     id: 'chat-buddy',
     title: 'Chat Buddy AI',
     description:

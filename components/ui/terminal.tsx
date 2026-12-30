@@ -217,7 +217,11 @@ Type 'analytics' for my data analysis experience from Samsung.`;
    Next.js · TypeScript · Supabase · OpenAI · AssemblyAI
    insight-buddy-two.vercel.app
 
-3. Chat Buddy AI - Real-time conversational AI interface
+3. Ripple - How US flight delays spread, plane by plane
+   Next.js · TypeScript · deck.gl · Python · Polars
+   ripple-flights.vercel.app
+
+4. Chat Buddy AI - Real-time conversational AI interface
    React · Node.js · PostgreSQL · WebSockets · OpenAI
    chat-buddy-ai-production.up.railway.app
 
